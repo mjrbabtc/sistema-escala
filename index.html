@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão de Escalas 5x2</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- SDK Oficial do Supabase via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <h1>Gestão de Escalas 5x2</h1>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="escala">Escala Semanal</button>
+      <button class="tab-btn" data-tab="mensal">Escala Mensal</button>
+      <button class="tab-btn" data-tab="colaboradores">Colaboradores</button>
+      <button class="tab-btn" data-tab="empresas">Empresas / Lojas</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== ABA 1: ESCALA SEMANAL ==================== -->
+    <section id="tab-escala" class="tab-content active">
+      <div class="toolbar no-print">
+        <div class="filters">
+          <div class="form-group">
+            <label for="select-empresa">Empresa / Loja</label>
+            <select id="select-empresa"></select>
+          </div>
+          <div class="form-group">
+            <label for="input-semana">Início da Semana (Segunda-feira)</label>
+            <input type="date" id="input-semana" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btn-gerar-escala" class="btn btn-success">⚡ Gerar Escala Automática</button>
+          <button id="btn-copiar-anterior" class="btn btn-secondary">Copiar Semana Anterior</button>
+          <button onclick="window.print()" class="btn btn-primary">Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <!-- Cabeçalho informativo da escala (aparece na impressão) -->
+      <div id="escala-header-info" class="escala-info-box"></div>
+
+      <!-- Legenda -->
+      <div class="legenda">
+        <span><i class="dot dot-trabalha"></i> Trabalha</span>
+        <span><i class="dot dot-dobra"></i> Dobra (Estendido)</span>
+        <span><i class="dot dot-folga"></i> Folga</span>
+        <span><i class="dot dot-feriado"></i> Feriado / Fechada</span>
+        <span>⚠️ Alerta de horário/intervalo</span>
+      </div>
+
+      <!-- Tabela Responsiva -->
+      <div class="table-wrapper">
+        <table id="tabela-escala">
+          <thead>
+            <tr id="escala-thead-row">
+              <th class="sticky-col">Colaborador</th>
+              <th>Função</th>
+              <th>Seg</th>
+              <th>Ter</th>
+              <th>Qua</th>
+              <th>Qui</th>
+              <th>Sex</th>
+              <th>Sáb</th>
+              <th>Dom</th>
+              <th>Total</th>
+              <th>Meta</th>
+              <th>Saldo</th>
+              <th>Folgas</th>
+            </tr>
+          </thead>
+          <tbody id="escala-tbody"></tbody>
+          <tfoot>
+            <tr id="escala-tfoot-cobertura"></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: ESCALA MENSAL ==================== -->
+    <section id="tab-mensal" class="tab-content">
+      <div class="toolbar no-print">
+        <div class="filters">
+          <div class="form-group">
+            <label for="select-empresa-mensal">Empresa / Loja</label>
+            <select id="select-empresa-mensal"></select>
+          </div>
+          <div class="form-group">
+            <label for="input-mes">Mês de Referência</label>
+            <input type="month" id="input-mes" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btn-carregar-mensal" class="btn btn-primary">Visualizar Mês</button>
+          <button onclick="window.print()" class="btn btn-secondary">Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div id="mensal-header-info" class="escala-info-box"></div>
+
+      <div class="legenda">
+        <span><i class="dot dot-trabalha"></i> Trabalha</span>
+        <span><i class="dot dot-dobra"></i> Dobra</span>
+        <span><i class="dot dot-folga"></i> Folga</span>
+        <span><i class="dot dot-feriado"></i> Feriado</span>
+      </div>
+
+      <div class="table-wrapper" id="mensal-table-wrapper">
+        <p style="padding:1rem;color:var(--text-muted);">Selecione uma empresa e um mês para visualizar.</p>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: COLABORADORES ==================== -->
+    <section id="tab-colaboradores" class="tab-content">
+      <div class="card">
+        <h2>Cadastrar Colaborador</h2>
+        <form id="form-colaborador" class="grid-form">
+          <div class="form-group">
+            <label>Empresa</label>
+            <select id="colab-empresa" required></select>
+          </div>
+          <div class="form-group">
+            <label>Nome Completo</label>
+            <input type="text" id="colab-nome" placeholder="Ex: Maria Cristina" required />
+          </div>
+          <div class="form-group">
+            <label>Função / Cargo</label>
+            <input type="text" id="colab-funcao" placeholder="Ex: Vendedora" required />
+          </div>
+          <div class="form-group">
+            <label>Meta Semanal (HH:MM)</label>
+            <input type="text" id="colab-meta" value="42:00" placeholder="42:00" required />
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-primary">Salvar Colaborador</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Equipe Cadastrada</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Função</th>
+                <th>Empresa</th>
+                <th>Meta Semanal</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-colaboradores"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: EMPRESAS ==================== -->
+    <section id="tab-empresas" class="tab-content">
+      <div class="card">
+        <h2>Cadastrar Empresa / Loja</h2>
+        <form id="form-empresa" class="grid-form">
+          <div class="form-group">
+            <label>Nome da Loja</label>
+            <input type="text" id="emp-nome" placeholder="Ex: Loja Centro" required />
+          </div>
+          <div class="form-group">
+            <label>Abertura (Seg a Sáb)</label>
+            <input type="time" id="emp-abertura-sem" value="08:00" required />
+          </div>
+          <div class="form-group">
+            <label>Fechamento (Seg a Sáb)</label>
+            <input type="time" id="emp-fechamento-sem" value="20:00" required />
+          </div>
+          <div class="form-group">
+            <label>Abertura (Domingo)</label>
+            <input type="time" id="emp-abertura-dom" value="08:00" required />
+          </div>
+          <div class="form-group">
+            <label>Fechamento (Domingo)</label>
+            <input type="time" id="emp-fechamento-dom" value="14:00" required />
+          </div>
+          <div class="form-group">
+            <label>Meta Semanal Padrão (HH:MM)</label>
+            <input type="text" id="emp-meta" value="42:00" required />
+          </div>
+          <div class="form-group">
+            <label>Desconto por Feriado (HH:MM)</label>
+            <input type="text" id="emp-desconto-feriado" value="08:24" required />
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-primary">Salvar Empresa</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Empresas Cadastradas</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Loja</th>
+                <th>Seg–Sáb</th>
+                <th>Domingo</th>
+                <th>Meta Padrão</th>
+                <th>Desc. Feriado</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-empresas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL DE EDIÇÃO DE TURNO ==================== -->
+  <div id="modal-turno" class="modal hidden no-print">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-titulo">Editar Turno</h3>
+        <button id="btn-fechar-modal" class="btn-close">&times;</button>
+      </div>
+      <form id="form-turno">
+        <div class="form-group">
+          <label>Status do Dia</label>
+          <select id="turno-status">
+            <option value="TRABALHA">Trabalha (Normal)</option>
+            <option value="DOBRA">Dobra (Turno Estendido)</option>
+            <option value="FOLGA">Folga</option>
+            <option value="FERIADO">Feriado / Loja Fechada</option>
+          </select>
+        </div>
+
+        <div id="campos-horario">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Hora Entrada</label>
+              <input type="time" id="turno-entrada" />
+            </div>
+            <div class="form-group">
+              <label>Hora Saída</label>
+              <input type="time" id="turno-saida" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Intervalo / Almoço</label>
+            <select id="turno-intervalo">
+              <option value="0">Sem almoço (00:00)</option>
+              <option value="15">15 minutos (00:15)</option>
+              <option value="60" selected>1 hora (01:00)</option>
+              <option value="90">1h30 (01:30)</option>
+              <option value="120">2 horas (02:00)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-limpar-turno" class="btn btn-danger">Limpar Célula</button>
+          <button type="submit" class="btn btn-primary">Salvar Turno</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDITAR EMPRESA ==================== -->
+  <div id="modal-empresa" class="modal hidden no-print">
+    <div class="modal-content modal-content-wide">
+      <div class="modal-header">
+        <h3>Editar Empresa</h3>
+        <button onclick="fecharModalEmpresa()" class="btn-close">&times;</button>
+      </div>
+      <form id="form-editar-empresa" class="grid-form">
+        <input type="hidden" id="edit-emp-id" />
+        <div class="form-group">
+          <label>Nome da Loja</label>
+          <input type="text" id="edit-emp-nome" required />
+        </div>
+        <div class="form-group">
+          <label>Abertura (Seg a Sáb)</label>
+          <input type="time" id="edit-emp-abertura-sem" required />
+        </div>
+        <div class="form-group">
+          <label>Fechamento (Seg a Sáb)</label>
+          <input type="time" id="edit-emp-fechamento-sem" required />
+        </div>
+        <div class="form-group">
+          <label>Abertura (Domingo)</label>
+          <input type="time" id="edit-emp-abertura-dom" required />
+        </div>
+        <div class="form-group">
+          <label>Fechamento (Domingo)</label>
+          <input type="time" id="edit-emp-fechamento-dom" required />
+        </div>
+        <div class="form-group">
+          <label>Meta Semanal Padrão (HH:MM)</label>
+          <input type="text" id="edit-emp-meta" required />
+        </div>
+        <div class="form-group">
+          <label>Desconto por Feriado (HH:MM)</label>
+          <input type="text" id="edit-emp-desconto-feriado" required />
+        </div>
+        <div class="form-group align-end" style="grid-column:1/-1">
+          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDITAR COLABORADOR ==================== -->
+  <div id="modal-colaborador" class="modal hidden no-print">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Editar Colaborador</h3>
+        <button onclick="fecharModalColaborador()" class="btn-close">&times;</button>
+      </div>
+      <form id="form-editar-colaborador">
+        <input type="hidden" id="edit-colab-id" />
+        <div class="form-group">
+          <label>Empresa</label>
+          <select id="edit-colab-empresa" required></select>
+        </div>
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" id="edit-colab-nome" required />
+        </div>
+        <div class="form-group">
+          <label>Função / Cargo</label>
+          <input type="text" id="edit-colab-funcao" required />
+        </div>
+        <div class="form-group">
+          <label>Meta Semanal (HH:MM)</label>
+          <input type="text" id="edit-colab-meta" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="fecharModalColaborador()" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL GERAR ESCALA AUTOMÁTICA ==================== -->
+  <div id="modal-gerar" class="modal hidden no-print">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>⚡ Gerar Escala Automática 5×2</h3>
+        <button onclick="fecharModalGerar()" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-info">
+          A escala 5×2 distribui <strong>5 dias de trabalho</strong> e <strong>2 dias de folga</strong> para cada colaborador por semana.
+          O sistema distribuirá as folgas de forma que a loja tenha cobertura todos os dias.
+        </p>
+
+        <div class="form-group">
+          <label>Horário Padrão de Entrada</label>
+          <input type="time" id="gerar-entrada" value="08:00" />
+        </div>
+        <div class="form-group">
+          <label>Horário Padrão de Saída</label>
+          <input type="time" id="gerar-saida" value="17:24" />
+        </div>
+        <div class="form-group">
+          <label>Intervalo / Almoço</label>
+          <select id="gerar-intervalo">
+            <option value="0">Sem almoço (00:00)</option>
+            <option value="15">15 minutos (00:15)</option>
+            <option value="60" selected>1 hora (01:00)</option>
+            <option value="90">1h30 (01:30)</option>
+            <option value="120">2 horas (02:00)</option>
+          </select>
+        </div>
+
+        <div class="gerar-aviso" id="gerar-aviso-sobrescrita">
+          ⚠️ <strong>Atenção:</strong> os turnos já cadastrados nesta semana serão substituídos.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="fecharModalGerar()" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="btn-confirmar-gerar" class="btn btn-success">Gerar Escala</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
