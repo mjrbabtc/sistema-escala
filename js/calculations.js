@@ -60,6 +60,36 @@ function validarTurno(turno, empresa, diaSemanaIndex) {
   return alertas;
 }
 
+// Paleta de cores para badges de função — determinística por texto
+const PALETA_FUNCAO = [
+  { bg: "#dbeafe", text: "#1e40af" }, // azul
+  { bg: "#fce7f3", text: "#9d174d" }, // rosa
+  { bg: "#d1fae5", text: "#065f46" }, // verde
+  { bg: "#fef3c7", text: "#92400e" }, // âmbar
+  { bg: "#ede9fe", text: "#5b21b6" }, // violeta
+  { bg: "#ffedd5", text: "#9a3412" }, // laranja
+  { bg: "#cffafe", text: "#155e75" }, // ciano
+  { bg: "#fce7f3", text: "#831843" }, // framboesa
+  { bg: "#ecfccb", text: "#3f6212" }, // lima
+  { bg: "#e0e7ff", text: "#3730a3" }, // índigo
+  { bg: "#fdf4ff", text: "#7e22ce" }, // púrpura
+  { bg: "#fff1f2", text: "#9f1239" }, // vermelho suave
+];
+
+function corParaFuncao(funcao) {
+  if (!funcao) return PALETA_FUNCAO[0];
+  let hash = 0;
+  for (let i = 0; i < funcao.length; i++) {
+    hash = (hash * 31 + funcao.charCodeAt(i)) >>> 0;
+  }
+  return PALETA_FUNCAO[hash % PALETA_FUNCAO.length];
+}
+
+function badgeFuncao(funcao) {
+  const cor = corParaFuncao(funcao);
+  return `<span class="badge-funcao" style="background:${cor.bg};color:${cor.text}">${funcao}</span>`;
+}
+
 // Retorna array com as 7 datas (YYYY-MM-DD) a partir da segunda-feira
 function gerarDiasDaSemana(dataSegundaStr) {
   const dias = [];

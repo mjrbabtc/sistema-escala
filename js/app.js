@@ -89,6 +89,7 @@ function configurarEventos() {
   document.getElementById("form-turno").addEventListener("submit", salvarTurnoModal);
   document.getElementById("btn-limpar-turno").addEventListener("click", limparTurnoModal);
   document.getElementById("btn-copiar-anterior").addEventListener("click", copiarSemanaAnterior);
+  document.getElementById("btn-limpar-semana").addEventListener("click", limparSemana);
   document.getElementById("btn-gerar-escala").addEventListener("click", abrirModalGerar);
   document.getElementById("btn-confirmar-gerar").addEventListener("click", gerarEscalaAutomatica);
   document.getElementById("form-editar-empresa").addEventListener("submit", salvarEdicaoEmpresa);
@@ -497,6 +498,22 @@ async function copiarSemanaAnterior() {
     .upsert(novosTurnos, { onConflict: "escala_id,colaborador_id,data_dia" });
 
   if (error) return alert("Erro ao copiar: " + error.message);
+  await carregarEscala();
+}
+
+// =====================================================================
+// LIMPAR SEMANA
+// =====================================================================
+async function limparSemana() {
+  if (!escalaAtualId) return;
+  if (!confirm("Apagar todos os turnos desta semana? Esta ação não pode ser desfeita.")) return;
+
+  const { error } = await supabaseClient
+    .from("turnos_diarios")
+    .delete()
+    .eq("escala_id", escalaAtualId);
+
+  if (error) return alert("Erro ao limpar semana: " + error.message);
   await carregarEscala();
 }
 
