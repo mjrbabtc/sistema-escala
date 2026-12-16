@@ -1,0 +1,500 @@
+/* Estilo Completo do Sistema de Escalas 5x2 — v2 */
+:root {
+  --primary: #1e3a8a;
+  --primary-hover: #1d4ed8;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+
+  /* Cores de Status da Escala */
+  --status-trabalha: #ffffff;
+  --status-dobra: #fed7aa;
+  --status-folga: #bbf7d0;
+  --status-feriado: #e2e8f0;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --success-hover: #15803d;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Topbar & Navegação */
+.topbar {
+  background: var(--primary);
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.topbar h1 {
+  font-size: 1.25rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tab-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.tab-btn.active, .tab-btn:hover {
+  background: #fff;
+  color: var(--primary);
+}
+
+/* Layout Principal */
+.container {
+  max-width: 1440px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+/* Formulários e Botões */
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input, select {
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.align-end {
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: var(--success-hover);
+}
+
+.btn-sm {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.acoes-cell {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Toolbar da Escala */
+.toolbar {
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.filters, .actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.escala-info-box {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px 8px 0 0;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Legenda */
+.legenda {
+  background: var(--surface);
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.legenda span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #94a3b8;
+  display: inline-block;
+}
+
+.dot-trabalha { background: var(--status-trabalha); }
+.dot-dobra { background: var(--status-dobra); }
+.dot-folga { background: var(--status-folga); }
+.dot-feriado { background: var(--status-feriado); }
+
+/* Tabela da Escala */
+.table-wrapper {
+  overflow-x: auto;
+  background: var(--surface);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 950px;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.4rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sticky-col {
+  position: sticky;
+  left: 0;
+  background: #f8fafc;
+  z-index: 2;
+  text-align: left;
+  padding-left: 0.75rem;
+  min-width: 150px;
+}
+
+td.sticky-col {
+  background: #fff;
+  font-weight: 600;
+}
+
+/* Células Clicáveis */
+.celula-turno {
+  cursor: pointer;
+  transition: filter 0.15s;
+  min-width: 105px;
+}
+
+.celula-turno:hover {
+  filter: brightness(0.95);
+  outline: 2px solid var(--primary);
+}
+
+.celula-TRABALHA { background-color: var(--status-trabalha); }
+.celula-DOBRA { background-color: var(--status-dobra); font-weight: 600; }
+.celula-FOLGA { background-color: var(--status-folga); font-weight: 700; color: #14532d; }
+.celula-FERIADO { background-color: var(--status-feriado); font-weight: 700; color: #334155; }
+
+.turno-horario {
+  display: block;
+  font-weight: 600;
+}
+
+.turno-intervalo {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.alerta-badge {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.saldo-positivo { color: var(--success); font-weight: 700; }
+.saldo-negativo { color: var(--danger); font-weight: 700; }
+
+tfoot td {
+  background: #e2e8f0;
+  font-weight: 700;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+
+.modal-body {
+  margin-bottom: 0.5rem;
+}
+
+.modal-info {
+  background: #eff6ff;
+  border-left: 3px solid var(--primary);
+  padding: 0.65rem 0.85rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.modal-content-wide {
+  max-width: 640px;
+}
+
+.gerar-aviso {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 1rem;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* =====================================================================
+   ESCALA MENSAL
+   ===================================================================== */
+.tabela-mensal {
+  min-width: max-content;
+  font-size: 0.8rem;
+}
+
+.tabela-mensal th,
+.tabela-mensal td {
+  padding: 0.4rem 0.35rem;
+  text-align: center;
+}
+
+.tabela-mensal .sticky-col {
+  min-width: 140px;
+  text-align: left;
+}
+
+.colab-nome-mensal {
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.celula-mensal {
+  min-width: 36px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: default;
+}
+
+.celula-vazia {
+  color: var(--border);
+  font-weight: 400;
+}
+
+.celula-fds {
+  background-color: #f0f4f8 !important;
+}
+
+.th-fds {
+  background-color: #e8edf3 !important;
+  color: #475569;
+}
+
+.mensal-resumo {
+  background: #f8fafc;
+  font-size: 0.82rem;
+  min-width: 72px;
+}
+
+/* Estilo de Impressão (Folha A4 Paisagem) */
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .container {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+  }
+  table {
+    min-width: 100%;
+    font-size: 0.75rem;
+  }
+  th, td {
+    padding: 4px;
+  }
+}
