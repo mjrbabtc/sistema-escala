@@ -13,6 +13,7 @@
   --status-dobra: #fed7aa;
   --status-folga: #bbf7d0;
   --status-feriado: #e2e8f0;
+  --status-ferias: #ede9fe;
   --danger: #dc2626;
   --success: #16a34a;
   --success-hover: #15803d;
@@ -250,6 +251,7 @@ input, select {
 .dot-dobra { background: var(--status-dobra); }
 .dot-folga { background: var(--status-folga); }
 .dot-feriado { background: var(--status-feriado); }
+.dot-ferias { background: var(--status-ferias); }
 
 /* Tabela da Escala */
 .table-wrapper {
@@ -309,6 +311,7 @@ td.sticky-col {
 .celula-DOBRA { background-color: var(--status-dobra); font-weight: 600; }
 .celula-FOLGA { background-color: var(--status-folga); font-weight: 700; color: #14532d; }
 .celula-FERIADO { background-color: var(--status-feriado); font-weight: 700; color: #334155; }
+.celula-FERIAS { background-color: var(--status-ferias); font-weight: 700; color: #5b21b6; }
 
 .turno-horario {
   display: block;
@@ -572,6 +575,29 @@ tfoot td {
 
 .btn-logout:hover {
   background: rgba(255,255,255,0.28);
+}
+
+/* Feedback de criação de usuário */
+.usuario-feedback {
+  margin-top: 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.usuario-feedback.hidden { display: none; }
+
+.usuario-feedback-sucesso {
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #bbf7d0;
+}
+
+.usuario-feedback-erro {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
 }
 
 /* Responsividade Mobile */

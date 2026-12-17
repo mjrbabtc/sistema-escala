@@ -66,6 +66,21 @@ ALTER TABLE turnos_diarios DISABLE ROW LEVEL SECURITY;
 ALTER TABLE horarios_especiais DISABLE ROW LEVEL SECURITY;
 
 -- =====================================================================
+-- 6. Férias de Colaboradores
+-- =====================================================================
+CREATE TABLE ferias (
+  id             UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  colaborador_id UUID NOT NULL REFERENCES colaboradores(id) ON DELETE CASCADE,
+  data_inicio    DATE NOT NULL,
+  data_fim       DATE NOT NULL,
+  observacao     TEXT,
+  created_at     TIMESTAMPTZ DEFAULT NOW(),
+  CHECK (data_fim >= data_inicio)
+);
+
+ALTER TABLE ferias DISABLE ROW LEVEL SECURITY;
+
+-- =====================================================================
 -- 6. Perfis de Usuário (vinculados ao Supabase Auth)
 -- =====================================================================
 -- Execute este bloco no SQL Editor do Supabase após habilitar Auth.
@@ -81,7 +96,8 @@ CREATE TABLE perfis_usuario (
   id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   user_id     UUID NOT NULL UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
   perfil      TEXT NOT NULL CHECK (perfil IN ('admin', 'usuario')) DEFAULT 'usuario',
-  nome_exibicao TEXT, -- Nome amigável exibido no topbar (opcional)
+  nome_exibicao TEXT,
+  email       TEXT,
   created_at  TIMESTAMPTZ DEFAULT NOW()
 );
 

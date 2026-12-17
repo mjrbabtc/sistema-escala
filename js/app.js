@@ -6,13 +6,17 @@ let celulaEditando = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
   const autenticado = await inicializarAuth();
-  if (!autenticado) return; // redireciona para login.html
+  if (!autenticado) return;
 
   configurarAbas();
   definirSegundaAtual();
   definirMesAtual();
   configurarEventos();
   await carregarEmpresas();
+
+  // Módulo de usuários disponível apenas para admin
+  if (isAdmin()) await inicializarUsuarios();
+  if (isAdmin()) await inicializarFerias();
 });
 
 // =====================================================================
@@ -323,6 +327,11 @@ function renderizarGrade(empresa, dias) {
     let qtdFeriados = 0;
 
     const celulasHTML = dias.map((dia) => {
+      // ── Férias têm prioridade sobre qualquer turno ───────────────────
+      if (typeof eFeriasNoDia === "function" && eFeriasNoDia(colab.id, dia.iso)) {
+        return `<td class="celula-turno celula-FERIAS">🏖️ FÉRIAS</td>`;
+      }
+
       const turno = turnosAtuais.find(
         (t) => t.colaborador_id === colab.id && t.data_dia === dia.iso
       );
@@ -693,6 +702,13 @@ async function carregarEscalaMensal() {
     let qtdTrabalha = 0;
 
     const celulas = diasDoMes.map((iso) => {
+      // ── Férias têm prioridade ────────────────────────────────────────
+      if (typeof eFeriasNoDia === "function" && eFeriasNoDia(colab.id, iso)) {
+        const d = new Date(iso + "T00:00:00");
+        const isDS = d.getDay() === 0 || d.getDay() === 6;
+        return `<td class="celula-mensal celula-FERIAS ${isDS ? "celula-fds" : ""}" title="Férias">🏖️</td>`;
+      }
+
       const t = turnos.find((x) => x.colaborador_id === colab.id && x.data_dia === iso);
       if (!t) return `<td class="celula-mensal celula-vazia">–</td>`;
 

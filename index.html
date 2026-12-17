@@ -5,13 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gestão de Escalas 5x2</title>
   <link rel="stylesheet" href="css/style.css" />
-  <!-- SDK Oficial do Supabase via CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Auth carrega antes do body ser exibido -->
-  <script src="js/supabaseClient.js"></script>
-  <!-- Bloqueia renderização até auth ser verificada -->
   <style>
-    body { visibility: hidden; }
+    body.aguardando-auth { visibility: hidden; }
   </style>
 </head>
 <body>
@@ -24,6 +20,8 @@
       <button class="tab-btn" data-tab="mensal">Escala Mensal</button>
       <button class="tab-btn" data-tab="colaboradores">Colaboradores</button>
       <button class="tab-btn" data-tab="empresas">Empresas / Lojas</button>
+      <button class="tab-btn tab-admin-only" data-tab="usuarios">Usuários</button>
+      <button class="tab-btn tab-admin-only" data-tab="ferias">Férias</button>
     </nav>
   </header>
 
@@ -59,6 +57,7 @@
         <span><i class="dot dot-dobra"></i> Dobra (Estendido)</span>
         <span><i class="dot dot-folga"></i> Folga</span>
         <span><i class="dot dot-feriado"></i> Feriado / Fechada</span>
+        <span><i class="dot dot-ferias"></i> Férias</span>
         <span>⚠️ Alerta de horário/intervalo</span>
       </div>
 
@@ -116,6 +115,7 @@
         <span><i class="dot dot-dobra"></i> Dobra</span>
         <span><i class="dot dot-folga"></i> Folga</span>
         <span><i class="dot dot-feriado"></i> Feriado</span>
+        <span><i class="dot dot-ferias"></i> Férias</span>
       </div>
 
       <div class="table-wrapper" id="mensal-table-wrapper">
@@ -227,6 +227,110 @@
         </div>
       </div>
     </section>
+    <!-- ==================== ABA 6: FÉRIAS (admin only) ==================== -->
+    <section id="tab-ferias" class="tab-content tab-admin-only">
+
+      <div class="card">
+        <h2>Registrar Férias</h2>
+        <form id="form-ferias" class="grid-form">
+          <div class="form-group">
+            <label>Empresa</label>
+            <select id="ferias-empresa" required></select>
+          </div>
+          <div class="form-group">
+            <label>Colaborador</label>
+            <select id="ferias-colaborador" required></select>
+          </div>
+          <div class="form-group">
+            <label>Data de Início</label>
+            <input type="date" id="ferias-inicio" required />
+          </div>
+          <div class="form-group">
+            <label>Data de Fim</label>
+            <input type="date" id="ferias-fim" required />
+          </div>
+          <div class="form-group">
+            <label>Observação <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
+            <input type="text" id="ferias-obs" placeholder="Ex: Férias anuais 2025" />
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-primary">Registrar Férias</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Férias Registradas</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Colaborador</th>
+                <th>Empresa</th>
+                <th>Início</th>
+                <th>Fim</th>
+                <th>Duração</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-ferias"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== ABA 5: USUÁRIOS (admin only) ==================== -->    <section id="tab-usuarios" class="tab-content tab-admin-only">
+
+      <div class="card">
+        <h2>Criar Usuário do Sistema</h2>
+        <form id="form-usuario" class="grid-form">
+          <div class="form-group">
+            <label>Nome de Exibição</label>
+            <input type="text" id="usuario-nome" placeholder="Ex: João Silva" required />
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="usuario-email" placeholder="joao@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>Senha</label>
+            <input type="password" id="usuario-senha" placeholder="Mínimo 6 caracteres" required minlength="6" />
+          </div>
+          <div class="form-group">
+            <label>Perfil de Acesso</label>
+            <select id="usuario-perfil" required>
+              <option value="usuario">Usuário — somente visualização</option>
+              <option value="admin">Administrador — acesso total</option>
+            </select>
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-primary">Criar Usuário</button>
+          </div>
+        </form>
+        <div id="usuario-feedback" class="usuario-feedback hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>Usuários Cadastrados</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Perfil</th>
+                <th>Criado em</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-usuarios"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
   </main>
 
   <!-- ==================== MODAL DE EDIÇÃO DE TURNO ==================== -->
@@ -398,8 +502,43 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL EDITAR USUÁRIO ==================== -->
+  <div id="modal-usuario" class="modal hidden no-print">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Editar Usuário</h3>
+        <button onclick="fecharModalUsuario()" class="btn-close">&times;</button>
+      </div>
+      <form id="form-editar-usuario">
+        <input type="hidden" id="edit-usuario-id" />
+        <div class="form-group">
+          <label>Nome de Exibição</label>
+          <input type="text" id="edit-usuario-nome" required />
+        </div>
+        <div class="form-group">
+          <label>Perfil de Acesso</label>
+          <select id="edit-usuario-perfil" required>
+            <option value="usuario">Usuário — somente visualização</option>
+            <option value="admin">Administrador — acesso total</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nova Senha <span style="font-weight:400;color:var(--text-muted)">(deixe em branco para manter)</span></label>
+          <input type="password" id="edit-usuario-senha" placeholder="Nova senha (opcional)" minlength="6" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="fecharModalUsuario()" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/supabaseClient.js"></script>
   <script src="js/calculations.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/ferias.js"></script>
+  <script src="js/usuarios.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

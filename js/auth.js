@@ -83,15 +83,15 @@ function renderizarTopbarAuth(email, nomeExibicao, perfil) {
 function aplicarPermissoes(perfil) {
   if (perfil === "admin") return; // admin vê tudo
 
-  // ── Abas: esconde Colaboradores e Empresas ──────────────────────────
+  // ── Abas: esconde Colaboradores, Empresas, Usuários e Férias ────────
   document.querySelectorAll(".tab-btn").forEach((btn) => {
-    if (btn.dataset.tab === "colaboradores" || btn.dataset.tab === "empresas") {
+    if (["colaboradores", "empresas", "usuarios", "ferias"].includes(btn.dataset.tab)) {
       btn.style.display = "none";
     }
   });
 
   // ── Seções: esconde o conteúdo das abas restritas ───────────────────
-  const tabsRestritas = ["tab-colaboradores", "tab-empresas"];
+  const tabsRestritas = ["tab-colaboradores", "tab-empresas", "tab-usuarios", "tab-ferias"];
   tabsRestritas.forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.style.display = "none";

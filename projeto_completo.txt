@@ -1,0 +1,2599 @@
+﻿
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\css\style.css =====
+
+/* Estilo Completo do Sistema de Escalas 5x2 â€” v2 */
+:root {
+  --primary: #1e3a8a;
+  --primary-hover: #1d4ed8;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+
+  /* Cores de Status da Escala */
+  --status-trabalha: #ffffff;
+  --status-dobra: #fed7aa;
+  --status-folga: #bbf7d0;
+  --status-feriado: #e2e8f0;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --success-hover: #15803d;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Topbar & NavegaÃ§Ã£o */
+.topbar {
+  background: var(--primary);
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.topbar h1 {
+  font-size: 1.25rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tab-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.tab-btn.active, .tab-btn:hover {
+  background: #fff;
+  color: var(--primary);
+}
+
+/* Layout Principal */
+.container {
+  max-width: 1440px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+/* FormulÃ¡rios e BotÃµes */
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input, select {
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.align-end {
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: var(--success-hover);
+}
+
+.btn-sm {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.acoes-cell {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Toolbar da Escala */
+.toolbar {
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.filters, .actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.escala-info-box {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px 8px 0 0;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Legenda */
+.legenda {
+  background: var(--surface);
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.legenda span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #94a3b8;
+  display: inline-block;
+}
+
+.dot-trabalha { background: var(--status-trabalha); }
+.dot-dobra { background: var(--status-dobra); }
+.dot-folga { background: var(--status-folga); }
+.dot-feriado { background: var(--status-feriado); }
+
+/* Tabela da Escala */
+.table-wrapper {
+  overflow-x: auto;
+  background: var(--surface);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 950px;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.4rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sticky-col {
+  position: sticky;
+  left: 0;
+  background: #f8fafc;
+  z-index: 2;
+  text-align: left;
+  padding-left: 0.75rem;
+  min-width: 150px;
+}
+
+td.sticky-col {
+  background: #fff;
+  font-weight: 600;
+}
+
+/* CÃ©lulas ClicÃ¡veis */
+.celula-turno {
+  cursor: pointer;
+  transition: filter 0.15s;
+  min-width: 105px;
+}
+
+.celula-turno:hover {
+  filter: brightness(0.95);
+  outline: 2px solid var(--primary);
+}
+
+.celula-TRABALHA { background-color: var(--status-trabalha); }
+.celula-DOBRA { background-color: var(--status-dobra); font-weight: 600; }
+.celula-FOLGA { background-color: var(--status-folga); font-weight: 700; color: #14532d; }
+.celula-FERIADO { background-color: var(--status-feriado); font-weight: 700; color: #334155; }
+
+.turno-horario {
+  display: block;
+  font-weight: 600;
+}
+
+.turno-intervalo {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.alerta-badge {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.saldo-positivo { color: var(--success); font-weight: 700; }
+.saldo-negativo { color: var(--danger); font-weight: 700; }
+
+tfoot td {
+  background: #e2e8f0;
+  font-weight: 700;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+
+.modal-body {
+  margin-bottom: 0.5rem;
+}
+
+.modal-info {
+  background: #eff6ff;
+  border-left: 3px solid var(--primary);
+  padding: 0.65rem 0.85rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.modal-content-wide {
+  max-width: 640px;
+}
+
+.gerar-aviso {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+
+/* =====================================================================
+   LOGIN
+   ===================================================================== */
+.login-page {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #3b82f6 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 400px;
+  padding: 1rem;
+}
+
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-logo {
+  margin-bottom: 1rem;
+}
+
+.login-logo-img {
+  width: 140px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.login-brand h1 {
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.login-brand p,
+.login-subtitulo {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.login-sistema {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 0.15rem;
+}
+
+.input-senha-wrapper {
+  position: relative;
+  display: flex;
+}
+
+.input-senha-wrapper input {
+  flex: 1;
+  padding-right: 2.8rem;
+}
+
+.btn-ver-senha {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.2rem;
+  line-height: 1;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.login-erro {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.88rem;
+  margin-bottom: 0.75rem;
+}
+
+.login-erro.hidden {
+  display: none;
+}
+
+/* =====================================================================
+   TOPBAR â€” bloco de usuÃ¡rio logado
+   ===================================================================== */
+.topbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.auth-usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auth-nome {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.9);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-admin {
+  background: #fbbf24;
+  color: #78350f;
+}
+
+.badge-usuario {
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+}
+
+.btn-logout {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-logout:hover {
+  background: rgba(255,255,255,0.28);
+}
+
+/* Feedback de criaÃ§Ã£o de usuÃ¡rio */
+.usuario-feedback {
+  margin-top: 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.usuario-feedback.hidden { display: none; }
+
+.usuario-feedback-sucesso {
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #bbf7d0;
+}
+
+.usuario-feedback-erro {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 1rem;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* =====================================================================
+   ESCALA MENSAL
+   ===================================================================== */
+.tabela-mensal {
+  min-width: max-content;
+  font-size: 0.8rem;
+}
+
+.tabela-mensal th,
+.tabela-mensal td {
+  padding: 0.4rem 0.35rem;
+  text-align: center;
+}
+
+.tabela-mensal .sticky-col {
+  min-width: 140px;
+  text-align: left;
+}
+
+.colab-nome-mensal {
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.celula-mensal {
+  min-width: 36px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: default;
+}
+
+.celula-vazia {
+  color: var(--border);
+  font-weight: 400;
+}
+
+.celula-fds {
+  background-color: #f0f4f8 !important;
+}
+
+.th-fds {
+  background-color: #e8edf3 !important;
+  color: #475569;
+}
+
+.mensal-resumo {
+  background: #f8fafc;
+  font-size: 0.82rem;
+  min-width: 72px;
+}
+
+/* Estilo de ImpressÃ£o (Folha A4 Paisagem) */
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .container {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+  }
+  table {
+    min-width: 100%;
+    font-size: 0.75rem;
+  }
+  th, td {
+    padding: 4px;
+  }
+}
+
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\js\app.js =====
+
+let empresas = [];
+let colaboradores = [];
+let turnosAtuais = [];
+let escalaAtualId = null;
+let celulaEditando = null;
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const autenticado = await inicializarAuth();
+  if (!autenticado) return;
+
+  configurarAbas();
+  definirSegundaAtual();
+  definirMesAtual();
+  configurarEventos();
+  await carregarEmpresas();
+
+  // MÃ³dulo de usuÃ¡rios disponÃ­vel apenas para admin
+  if (isAdmin()) await inicializarUsuarios();
+});
+
+// =====================================================================
+// ABAS
+// =====================================================================
+function configurarAbas() {
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    });
+  });
+}
+
+function definirSegundaAtual() {
+  const hoje = new Date();
+  const diaSemana = hoje.getDay();
+  const diff = hoje.getDate() - diaSemana + (diaSemana === 0 ? -6 : 1);
+  const segunda = new Date(hoje.setDate(diff));
+  document.getElementById("input-semana").value = segunda.toISOString().split("T")[0];
+}
+
+function definirMesAtual() {
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+  document.getElementById("input-mes").value = `${ano}-${mes}`;
+}
+
+// =====================================================================
+// EVENTOS
+// =====================================================================
+function configurarEventos() {
+  document.getElementById("select-empresa").addEventListener("change", carregarEscala);
+  document.getElementById("input-semana").addEventListener("change", carregarEscala);
+
+  document.getElementById("form-empresa").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = {
+      nome: document.getElementById("emp-nome").value,
+      abertura_seg_sab: document.getElementById("emp-abertura-sem").value,
+      fechamento_seg_sab: document.getElementById("emp-fechamento-sem").value,
+      abertura_dom: document.getElementById("emp-abertura-dom").value,
+      fechamento_dom: document.getElementById("emp-fechamento-dom").value,
+      meta_semanal_minutos: hhmmParaMinutos(document.getElementById("emp-meta").value),
+      desconto_feriado_minutos: hhmmParaMinutos(document.getElementById("emp-desconto-feriado").value),
+    };
+    const { error } = await supabaseClient.from("empresas").insert([payload]);
+    if (error) return alert("Erro ao salvar empresa: " + error.message);
+    e.target.reset();
+    await carregarEmpresas();
+  });
+
+  document.getElementById("form-colaborador").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = {
+      empresa_id: document.getElementById("colab-empresa").value,
+      nome: document.getElementById("colab-nome").value.toUpperCase(),
+      funcao: document.getElementById("colab-funcao").value.toUpperCase(),
+      meta_individual_minutos: hhmmParaMinutos(document.getElementById("colab-meta").value),
+    };
+    const { error } = await supabaseClient.from("colaboradores").insert([payload]);
+    if (error) return alert("Erro ao salvar colaborador: " + error.message);
+    e.target.reset();
+    await carregarColaboradores();
+    await carregarEscala();
+  });
+
+  document.getElementById("turno-status").addEventListener("change", (e) => {
+    const precisaHorario = e.target.value === "TRABALHA" || e.target.value === "DOBRA";
+    document.getElementById("campos-horario").style.display = precisaHorario ? "block" : "none";
+  });
+
+  document.getElementById("btn-fechar-modal").addEventListener("click", fecharModal);
+  document.getElementById("form-turno").addEventListener("submit", salvarTurnoModal);
+  document.getElementById("btn-limpar-turno").addEventListener("click", limparTurnoModal);
+  document.getElementById("btn-copiar-anterior").addEventListener("click", copiarSemanaAnterior);
+  document.getElementById("btn-limpar-semana").addEventListener("click", limparSemana);
+  document.getElementById("btn-gerar-escala").addEventListener("click", abrirModalGerar);
+  document.getElementById("btn-confirmar-gerar").addEventListener("click", gerarEscalaAutomatica);
+  document.getElementById("form-editar-empresa").addEventListener("submit", salvarEdicaoEmpresa);
+  document.getElementById("form-editar-colaborador").addEventListener("submit", salvarEdicaoColaborador);
+  document.getElementById("btn-carregar-mensal").addEventListener("click", carregarEscalaMensal);
+}
+
+// =====================================================================
+// EMPRESAS
+// =====================================================================
+async function carregarEmpresas() {
+  const { data, error } = await supabaseClient.from("empresas").select("*").order("nome");
+  if (error) return console.error(error);
+  empresas = data || [];
+
+  const selectEscala = document.getElementById("select-empresa");
+  const selectColab = document.getElementById("colab-empresa");
+  const selectMensal = document.getElementById("select-empresa-mensal");
+  const tbody = document.getElementById("lista-empresas");
+
+  selectEscala.innerHTML = "";
+  selectColab.innerHTML = "";
+  selectMensal.innerHTML = "";
+  tbody.innerHTML = "";
+
+  empresas.forEach((emp) => {
+    const opt = `<option value="${emp.id}">${emp.nome}</option>`;
+    selectEscala.innerHTML += opt;
+    selectColab.innerHTML += opt;
+    selectMensal.innerHTML += opt;
+    tbody.innerHTML += `
+      <tr>
+        <td><strong>${emp.nome}</strong></td>
+        <td>${emp.abertura_seg_sab.slice(0,5)} Ã s ${emp.fechamento_seg_sab.slice(0,5)}</td>
+        <td>${emp.abertura_dom.slice(0,5)} Ã s ${emp.fechamento_dom.slice(0,5)}</td>
+        <td>${minutosParaHHMM(emp.meta_semanal_minutos)}</td>
+        <td>${minutosParaHHMM(emp.desconto_feriado_minutos)}</td>
+        <td class="acoes-cell">
+          <button class="btn btn-secondary btn-sm" onclick="abrirModalEmpresa('${emp.id}')">âœï¸ Editar</button>
+          <button class="btn btn-danger btn-sm" onclick="excluirEmpresa('${emp.id}')">Excluir</button>
+        </td>
+      </tr>
+    `;
+  });
+
+  await carregarColaboradores();
+  await carregarEscala();
+}
+
+async function excluirEmpresa(id) {
+  if (!confirm("Excluir esta empresa e todos os seus colaboradores/escalas?")) return;
+  await supabaseClient.from("empresas").delete().eq("id", id);
+  await carregarEmpresas();
+}
+
+function abrirModalEmpresa(id) {
+  const emp = empresas.find((e) => e.id === id);
+  if (!emp) return;
+  document.getElementById("edit-emp-id").value = emp.id;
+  document.getElementById("edit-emp-nome").value = emp.nome;
+  document.getElementById("edit-emp-abertura-sem").value = emp.abertura_seg_sab.slice(0,5);
+  document.getElementById("edit-emp-fechamento-sem").value = emp.fechamento_seg_sab.slice(0,5);
+  document.getElementById("edit-emp-abertura-dom").value = emp.abertura_dom.slice(0,5);
+  document.getElementById("edit-emp-fechamento-dom").value = emp.fechamento_dom.slice(0,5);
+  document.getElementById("edit-emp-meta").value = minutosParaHHMM(emp.meta_semanal_minutos);
+  document.getElementById("edit-emp-desconto-feriado").value = minutosParaHHMM(emp.desconto_feriado_minutos);
+  document.getElementById("modal-empresa").classList.remove("hidden");
+}
+
+function fecharModalEmpresa() {
+  document.getElementById("modal-empresa").classList.add("hidden");
+}
+
+async function salvarEdicaoEmpresa(e) {
+  e.preventDefault();
+  const id = document.getElementById("edit-emp-id").value;
+  const payload = {
+    nome: document.getElementById("edit-emp-nome").value,
+    abertura_seg_sab: document.getElementById("edit-emp-abertura-sem").value,
+    fechamento_seg_sab: document.getElementById("edit-emp-fechamento-sem").value,
+    abertura_dom: document.getElementById("edit-emp-abertura-dom").value,
+    fechamento_dom: document.getElementById("edit-emp-fechamento-dom").value,
+    meta_semanal_minutos: hhmmParaMinutos(document.getElementById("edit-emp-meta").value),
+    desconto_feriado_minutos: hhmmParaMinutos(document.getElementById("edit-emp-desconto-feriado").value),
+  };
+  const { error } = await supabaseClient.from("empresas").update(payload).eq("id", id);
+  if (error) return alert("Erro ao atualizar empresa: " + error.message);
+  fecharModalEmpresa();
+  await carregarEmpresas();
+}
+
+// =====================================================================
+// COLABORADORES
+// =====================================================================
+async function carregarColaboradores() {
+  const { data } = await supabaseClient
+    .from("colaboradores")
+    .select("*, empresas(nome)")
+    .eq("ativo", true)
+    .order("nome");
+  colaboradores = data || [];
+
+  // Preenche o select de ediÃ§Ã£o de colaborador com as empresas
+  const selectEditColab = document.getElementById("edit-colab-empresa");
+  selectEditColab.innerHTML = empresas.map((e) => `<option value="${e.id}">${e.nome}</option>`).join("");
+
+  const tbody = document.getElementById("lista-colaboradores");
+  tbody.innerHTML = "";
+  colaboradores.forEach((c) => {
+    tbody.innerHTML += `
+      <tr>
+        <td><strong>${c.nome}</strong></td>
+        <td>${c.funcao}</td>
+        <td>${c.empresas?.nome || "-"}</td>
+        <td>${minutosParaHHMM(c.meta_individual_minutos)}</td>
+        <td class="acoes-cell">
+          <button class="btn btn-secondary btn-sm" onclick="abrirModalColaborador('${c.id}')">âœï¸ Editar</button>
+          <button class="btn btn-danger btn-sm" onclick="excluirColaborador('${c.id}')">Remover</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+async function excluirColaborador(id) {
+  if (!confirm("Remover colaborador?")) return;
+  await supabaseClient.from("colaboradores").update({ ativo: false }).eq("id", id);
+  await carregarColaboradores();
+  await carregarEscala();
+}
+
+function abrirModalColaborador(id) {
+  const c = colaboradores.find((x) => x.id === id);
+  if (!c) return;
+  document.getElementById("edit-colab-id").value = c.id;
+  document.getElementById("edit-colab-empresa").value = c.empresa_id;
+  document.getElementById("edit-colab-nome").value = c.nome;
+  document.getElementById("edit-colab-funcao").value = c.funcao;
+  document.getElementById("edit-colab-meta").value = minutosParaHHMM(c.meta_individual_minutos);
+  document.getElementById("modal-colaborador").classList.remove("hidden");
+}
+
+function fecharModalColaborador() {
+  document.getElementById("modal-colaborador").classList.add("hidden");
+}
+
+async function salvarEdicaoColaborador(e) {
+  e.preventDefault();
+  const id = document.getElementById("edit-colab-id").value;
+  const payload = {
+    empresa_id: document.getElementById("edit-colab-empresa").value,
+    nome: document.getElementById("edit-colab-nome").value.toUpperCase(),
+    funcao: document.getElementById("edit-colab-funcao").value.toUpperCase(),
+    meta_individual_minutos: hhmmParaMinutos(document.getElementById("edit-colab-meta").value),
+  };
+  const { error } = await supabaseClient.from("colaboradores").update(payload).eq("id", id);
+  if (error) return alert("Erro ao atualizar colaborador: " + error.message);
+  fecharModalColaborador();
+  await carregarColaboradores();
+  await carregarEscala();
+}
+
+// =====================================================================
+// ESCALA SEMANAL
+// =====================================================================
+async function carregarEscala() {
+  const empresaId = document.getElementById("select-empresa").value;
+  const dataInicio = document.getElementById("input-semana").value;
+  if (!empresaId || !dataInicio) return;
+
+  const empresa = empresas.find((e) => e.id === empresaId);
+  const dias = gerarDiasDaSemana(dataInicio);
+
+  document.getElementById("escala-header-info").innerHTML = `
+    <div><strong>${empresa.nome}</strong> Â· Semana ${dias[0].br} a ${dias[6].br}</div>
+    <div>Loja: Segâ€“SÃ¡b ${empresa.abertura_seg_sab.slice(0,5)}â€“${empresa.fechamento_seg_sab.slice(0,5)} Â· Dom ${empresa.abertura_dom.slice(0,5)}â€“${empresa.fechamento_dom.slice(0,5)}</div>
+  `;
+
+  let { data: escala } = await supabaseClient
+    .from("escalas_semanais")
+    .select("*")
+    .eq("empresa_id", empresaId)
+    .eq("data_inicio", dataInicio)
+    .maybeSingle();
+
+  if (!escala) {
+    const { data: novaEscala } = await supabaseClient
+      .from("escalas_semanais")
+      .insert([{ empresa_id: empresaId, data_inicio: dataInicio }])
+      .select()
+      .single();
+    escala = novaEscala;
+  }
+
+  escalaAtualId = escala.id;
+
+  const { data: turnos } = await supabaseClient
+    .from("turnos_diarios")
+    .select("*")
+    .eq("escala_id", escalaAtualId);
+
+  turnosAtuais = turnos || [];
+  renderizarGrade(empresa, dias);
+}
+
+function renderizarGrade(empresa, dias) {
+  const theadRow = document.getElementById("escala-thead-row");
+  theadRow.innerHTML = `
+    <th class="sticky-col">Colaborador</th>
+    <th>FunÃ§Ã£o</th>
+    ${dias.map((d) => `<th>${d.nome}<br><span style="font-weight:400;font-size:0.8rem">${d.br}</span></th>`).join("")}
+    <th>Total</th>
+    <th>Meta</th>
+    <th>Saldo</th>
+    <th>Folgas</th>
+  `;
+
+  const tbody = document.getElementById("escala-tbody");
+  tbody.innerHTML = "";
+
+  const colabsEmpresa = colaboradores.filter((c) => c.empresa_id === empresa.id);
+  const coberturaPorDia = [0, 0, 0, 0, 0, 0, 0];
+  const aberturaCoberta = [false, false, false, false, false, false, false];
+
+  colabsEmpresa.forEach((colab) => {
+    let totalMinutosSemana = 0;
+    let qtdFolgas = 0;
+    let qtdFeriados = 0;
+
+    const celulasHTML = dias.map((dia) => {
+      const turno = turnosAtuais.find(
+        (t) => t.colaborador_id === colab.id && t.data_dia === dia.iso
+      );
+
+      if (!turno) {
+        return `<td class="celula-turno" onclick="abrirModalTurno('${colab.id}', '${colab.nome}', '${dia.iso}', '${dia.nome} ${dia.br}')">
+          <span class="turno-intervalo">+ Definir</span>
+        </td>`;
+      }
+
+      if (turno.tipo_status === "FOLGA") {
+        qtdFolgas++;
+        return `<td class="celula-turno celula-FOLGA" onclick="abrirModalTurno('${colab.id}', '${colab.nome}', '${dia.iso}', '${dia.nome} ${dia.br}')">FOLGA</td>`;
+      }
+
+      if (turno.tipo_status === "FERIADO") {
+        qtdFeriados++;
+        return `<td class="celula-turno celula-FERIADO" onclick="abrirModalTurno('${colab.id}', '${colab.nome}', '${dia.iso}', '${dia.nome} ${dia.br}')">FERIADO</td>`;
+      }
+
+      coberturaPorDia[dia.index]++;
+      const aberturaLoja = dia.index === 6 ? empresa.abertura_dom : empresa.abertura_seg_sab;
+      if (turno.hora_entrada <= aberturaLoja) aberturaCoberta[dia.index] = true;
+
+      totalMinutosSemana += calcularMinutosTurno(turno);
+      const alertas = validarTurno(turno, empresa, dia.index);
+      const textoIntervalo = turno.intervalo_minutos > 0
+        ? `almoÃ§o ${minutosParaHHMM(turno.intervalo_minutos)}`
+        : "sem almoÃ§o";
+
+      return `
+        <td class="celula-turno celula-${turno.tipo_status}" onclick="abrirModalTurno('${colab.id}', '${colab.nome}', '${dia.iso}', '${dia.nome} ${dia.br}')">
+          <span class="turno-horario">${turno.hora_entrada.slice(0,5)} Ã s ${turno.hora_saida.slice(0,5)}</span>
+          <span class="turno-intervalo">${textoIntervalo}</span>
+          ${alertas.map((a) => `<span class="alerta-badge">âš ï¸ ${a}</span>`).join("")}
+        </td>
+      `;
+    }).join("");
+
+    const metaAjustada = Math.max(0, colab.meta_individual_minutos - (qtdFeriados * empresa.desconto_feriado_minutos));
+    const saldo = totalMinutosSemana - metaAjustada;
+    const classeSaldo = saldo >= 0 ? "saldo-positivo" : "saldo-negativo";
+
+    tbody.innerHTML += `
+      <tr>
+        <td class="sticky-col">${colab.nome}</td>
+        <td>${colab.funcao}</td>
+        ${celulasHTML}
+        <td><strong>${minutosParaHHMM(totalMinutosSemana)}</strong></td>
+        <td>${minutosParaHHMM(metaAjustada)}</td>
+        <td class="${classeSaldo}">${minutosParaHHMM(saldo)}</td>
+        <td>${qtdFolgas}</td>
+      </tr>
+    `;
+  });
+
+  const tfoot = document.getElementById("escala-tfoot-cobertura");
+  tfoot.innerHTML = `
+    <td class="sticky-col" colspan="2">Pessoas na loja</td>
+    ${coberturaPorDia.map((qtd, idx) => {
+      const avisoAbertura = (qtd > 0 && !aberturaCoberta[idx]) ? `<br><span class="alerta-badge">âš ï¸ Sem abertura</span>` : "";
+      return `<td>${qtd}${avisoAbertura}</td>`;
+    }).join("")}
+    <td colspan="4"></td>
+  `;
+}
+
+// =====================================================================
+// MODAL DE TURNO
+// =====================================================================
+function abrirModalTurno(colaboradorId, colaboradorNome, dataDia, labelDia) {
+  if (window._usuarioSomenteLeitura) return; // usuÃ¡rio sem permissÃ£o de ediÃ§Ã£o
+  const turnoExistente = turnosAtuais.find(
+    (t) => t.colaborador_id === colaboradorId && t.data_dia === dataDia
+  );
+
+  celulaEditando = { colaboradorId, dataDia, turnoExistente };
+  document.getElementById("modal-titulo").innerText = `${colaboradorNome} Â· ${labelDia}`;
+
+  const statusSelect = document.getElementById("turno-status");
+  if (turnoExistente) {
+    statusSelect.value = turnoExistente.tipo_status;
+    document.getElementById("turno-entrada").value = turnoExistente.hora_entrada || "08:00";
+    document.getElementById("turno-saida").value = turnoExistente.hora_saida || "17:24";
+    document.getElementById("turno-intervalo").value = turnoExistente.intervalo_minutos ?? 60;
+  } else {
+    statusSelect.value = "TRABALHA";
+    document.getElementById("turno-entrada").value = "08:00";
+    document.getElementById("turno-saida").value = "17:24";
+    document.getElementById("turno-intervalo").value = "60";
+  }
+
+  statusSelect.dispatchEvent(new Event("change"));
+  document.getElementById("modal-turno").classList.remove("hidden");
+}
+
+function fecharModal() {
+  document.getElementById("modal-turno").classList.add("hidden");
+  celulaEditando = null;
+}
+
+async function salvarTurnoModal(e) {
+  e.preventDefault();
+  if (!celulaEditando) return;
+
+  const status = document.getElementById("turno-status").value;
+  const precisaHorario = status === "TRABALHA" || status === "DOBRA";
+
+  const payload = {
+    escala_id: escalaAtualId,
+    colaborador_id: celulaEditando.colaboradorId,
+    data_dia: celulaEditando.dataDia,
+    tipo_status: status,
+    hora_entrada: precisaHorario ? document.getElementById("turno-entrada").value : null,
+    hora_saida: precisaHorario ? document.getElementById("turno-saida").value : null,
+    intervalo_minutos: precisaHorario ? Number(document.getElementById("turno-intervalo").value) : 0,
+  };
+
+  const { error } = await supabaseClient
+    .from("turnos_diarios")
+    .upsert([payload], { onConflict: "escala_id,colaborador_id,data_dia" });
+
+  if (error) return alert("Erro ao salvar turno: " + error.message);
+  fecharModal();
+  await carregarEscala();
+}
+
+async function limparTurnoModal() {
+  if (!celulaEditando?.turnoExistente) return fecharModal();
+  await supabaseClient.from("turnos_diarios").delete().eq("id", celulaEditando.turnoExistente.id);
+  fecharModal();
+  await carregarEscala();
+}
+
+// =====================================================================
+// COPIAR SEMANA ANTERIOR
+// =====================================================================
+async function copiarSemanaAnterior() {
+  const empresaId = document.getElementById("select-empresa").value;
+  const dataAtual = new Date(document.getElementById("input-semana").value + "T00:00:00");
+  const dataAnterior = new Date(dataAtual);
+  dataAnterior.setDate(dataAtual.getDate() - 7);
+  const isoAnterior = dataAnterior.toISOString().split("T")[0];
+
+  const { data: escalaAnt } = await supabaseClient
+    .from("escalas_semanais")
+    .select("id")
+    .eq("empresa_id", empresaId)
+    .eq("data_inicio", isoAnterior)
+    .maybeSingle();
+
+  if (!escalaAnt) return alert("Nenhuma escala encontrada na semana anterior.");
+
+  const { data: turnosAnt } = await supabaseClient
+    .from("turnos_diarios")
+    .select("*")
+    .eq("escala_id", escalaAnt.id);
+
+  if (!turnosAnt || turnosAnt.length === 0) return alert("A semana anterior estÃ¡ vazia.");
+
+  const novosTurnos = turnosAnt.map((t) => {
+    const d = new Date(t.data_dia + "T00:00:00");
+    d.setDate(d.getDate() + 7);
+    return {
+      escala_id: escalaAtualId,
+      colaborador_id: t.colaborador_id,
+      data_dia: d.toISOString().split("T")[0],
+      tipo_status: t.tipo_status,
+      hora_entrada: t.hora_entrada,
+      hora_saida: t.hora_saida,
+      intervalo_minutos: t.intervalo_minutos,
+    };
+  });
+
+  const { error } = await supabaseClient
+    .from("turnos_diarios")
+    .upsert(novosTurnos, { onConflict: "escala_id,colaborador_id,data_dia" });
+
+  if (error) return alert("Erro ao copiar: " + error.message);
+  await carregarEscala();
+}
+
+// =====================================================================
+// LIMPAR SEMANA
+// =====================================================================
+async function limparSemana() {
+  if (!escalaAtualId) return;
+  if (!confirm("Apagar todos os turnos desta semana? Esta aÃ§Ã£o nÃ£o pode ser desfeita.")) return;
+
+  const { error } = await supabaseClient
+    .from("turnos_diarios")
+    .delete()
+    .eq("escala_id", escalaAtualId);
+
+  if (error) return alert("Erro ao limpar semana: " + error.message);
+  await carregarEscala();
+}
+
+// =====================================================================
+// GERAR ESCALA AUTOMÃTICA 5Ã—2
+// =====================================================================
+function abrirModalGerar() {
+  document.getElementById("modal-gerar").classList.remove("hidden");
+}
+
+function fecharModalGerar() {
+  document.getElementById("modal-gerar").classList.add("hidden");
+}
+
+async function gerarEscalaAutomatica() {
+  const empresaId = document.getElementById("select-empresa").value;
+  const dataInicio = document.getElementById("input-semana").value;
+  if (!empresaId || !dataInicio || !escalaAtualId) return;
+
+  const entrada = document.getElementById("gerar-entrada").value;
+  const saida = document.getElementById("gerar-saida").value;
+  const intervalo = Number(document.getElementById("gerar-intervalo").value);
+
+  const colabsEmpresa = colaboradores.filter((c) => c.empresa_id === empresaId);
+  if (colabsEmpresa.length === 0) {
+    alert("Nenhum colaborador cadastrado para esta empresa.");
+    return fecharModalGerar();
+  }
+
+  const dias = gerarDiasDaSemana(dataInicio);
+
+  /*
+   * LÃ³gica 5Ã—2:
+   * Cada colaborador trabalha 5 dias e folga 2 dias consecutivos.
+   * Para garantir cobertura todos os dias, as duplas de folga sÃ£o
+   * rotacionadas entre os colaboradores.
+   * Pares possÃ­veis de folga: [SÃ¡b+Dom], [Dom+Seg], [Seg+Ter], [Ter+Qua],
+   *                           [Qua+Qui], [Qui+Sex], [Sex+SÃ¡b].
+   * Os Ã­ndices no array de dias: Seg=0, Ter=1, Qua=2, Qui=3, Sex=4, SÃ¡b=5, Dom=6.
+   */
+  const paresDefolga = [
+    [5, 6], // SÃ¡b + Dom
+    [6, 0], // Dom + Seg
+    [0, 1], // Seg + Ter
+    [1, 2], // Ter + Qua
+    [2, 3], // Qua + Qui
+    [3, 4], // Qui + Sex
+    [4, 5], // Sex + SÃ¡b
+  ];
+
+  const novosTurnos = [];
+
+  colabsEmpresa.forEach((colab, idx) => {
+    const par = paresDefolga[idx % paresDefolga.length];
+    const folgaSet = new Set(par);
+
+    dias.forEach((dia) => {
+      if (folgaSet.has(dia.index)) {
+        novosTurnos.push({
+          escala_id: escalaAtualId,
+          colaborador_id: colab.id,
+          data_dia: dia.iso,
+          tipo_status: "FOLGA",
+          hora_entrada: null,
+          hora_saida: null,
+          intervalo_minutos: 0,
+        });
+      } else {
+        novosTurnos.push({
+          escala_id: escalaAtualId,
+          colaborador_id: colab.id,
+          data_dia: dia.iso,
+          tipo_status: "TRABALHA",
+          hora_entrada: entrada,
+          hora_saida: saida,
+          intervalo_minutos: intervalo,
+        });
+      }
+    });
+  });
+
+  const { error } = await supabaseClient
+    .from("turnos_diarios")
+    .upsert(novosTurnos, { onConflict: "escala_id,colaborador_id,data_dia" });
+
+  if (error) return alert("Erro ao gerar escala: " + error.message);
+
+  fecharModalGerar();
+  await carregarEscala();
+}
+
+// =====================================================================
+// ESCALA MENSAL
+// =====================================================================
+async function carregarEscalaMensal() {
+  const empresaId = document.getElementById("select-empresa-mensal").value;
+  const mesValor = document.getElementById("input-mes").value; // "YYYY-MM"
+  if (!empresaId || !mesValor) return;
+
+  const empresa = empresas.find((e) => e.id === empresaId);
+  const [ano, mes] = mesValor.split("-").map(Number);
+
+  // Primeira segunda-feira do mÃªs ou antes
+  const primeiroDia = new Date(ano, mes - 1, 1);
+  const ultimoDia = new Date(ano, mes, 0);
+
+  // Encontrar a segunda-feira da primeira semana que toca o mÃªs
+  const diaSemana0 = primeiroDia.getDay(); // 0=Dom
+  const diffParaSegunda = diaSemana0 === 0 ? -6 : 1 - diaSemana0;
+  const primeiraSegunda = new Date(primeiroDia);
+  primeiraSegunda.setDate(primeiroDia.getDate() + diffParaSegunda);
+
+  // Gerar todas as semanas que cobrem o mÃªs
+  const semanas = [];
+  const cursor = new Date(primeiraSegunda);
+  while (cursor <= ultimoDia) {
+    semanas.push(cursor.toISOString().split("T")[0]);
+    cursor.setDate(cursor.getDate() + 7);
+  }
+
+  // Buscar todas as escalas e turnos do perÃ­odo
+  const { data: escalasDoMes } = await supabaseClient
+    .from("escalas_semanais")
+    .select("id, data_inicio")
+    .eq("empresa_id", empresaId)
+    .in("data_inicio", semanas);
+
+  if (!escalasDoMes || escalasDoMes.length === 0) {
+    document.getElementById("mensal-table-wrapper").innerHTML =
+      `<p style="padding:1rem;color:var(--text-muted);">Nenhuma escala lanÃ§ada para este mÃªs. Lance as escalas semanais primeiro.</p>`;
+    return;
+  }
+
+  const escalaIds = escalasDoMes.map((e) => e.id);
+
+  const { data: todosTurnos } = await supabaseClient
+    .from("turnos_diarios")
+    .select("*")
+    .in("escala_id", escalaIds);
+
+  const turnos = todosTurnos || [];
+
+  // Montar array de dias do mÃªs
+  const diasDoMes = [];
+  for (let d = new Date(primeiroDia); d <= ultimoDia; d.setDate(d.getDate() + 1)) {
+    diasDoMes.push(new Date(d).toISOString().split("T")[0]);
+  }
+
+  const nomeMes = primeiroDia.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+  document.getElementById("mensal-header-info").innerHTML = `
+    <div><strong>${empresa.nome}</strong> Â· ${nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1)}</div>
+    <div>${diasDoMes.length} dias Â· ${colaboradores.filter(c => c.empresa_id === empresaId).length} colaboradores</div>
+  `;
+
+  const colabsEmpresa = colaboradores.filter((c) => c.empresa_id === empresaId);
+  const nomesDias = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "SÃ¡b"];
+
+  // CabeÃ§alho com datas
+  const thDias = diasDoMes.map((iso) => {
+    const d = new Date(iso + "T00:00:00");
+    const nomeDia = nomesDias[d.getDay()];
+    const num = d.getDate();
+    const isDS = d.getDay() === 0 || d.getDay() === 6;
+    return `<th class="${isDS ? "th-fds" : ""}">${nomeDia}<br><span style="font-weight:400">${num}</span></th>`;
+  }).join("");
+
+  let linhas = "";
+
+  colabsEmpresa.forEach((colab) => {
+    let totalMin = 0;
+    let qtdFolgas = 0;
+    let qtdFeriados = 0;
+    let qtdTrabalha = 0;
+
+    const celulas = diasDoMes.map((iso) => {
+      const t = turnos.find((x) => x.colaborador_id === colab.id && x.data_dia === iso);
+      if (!t) return `<td class="celula-mensal celula-vazia">â€“</td>`;
+
+      const d = new Date(iso + "T00:00:00");
+      const isDS = d.getDay() === 0 || d.getDay() === 6;
+
+      if (t.tipo_status === "FOLGA") {
+        qtdFolgas++;
+        return `<td class="celula-mensal celula-FOLGA ${isDS ? "celula-fds" : ""}">F</td>`;
+      }
+      if (t.tipo_status === "FERIADO") {
+        qtdFeriados++;
+        return `<td class="celula-mensal celula-FERIADO ${isDS ? "celula-fds" : ""}">FER</td>`;
+      }
+      qtdTrabalha++;
+      totalMin += calcularMinutosTurno(t);
+      const label = t.tipo_status === "DOBRA" ? "D" : "T";
+      const classeExtra = t.tipo_status === "DOBRA" ? "celula-DOBRA" : "celula-TRABALHA";
+      return `<td class="celula-mensal ${classeExtra} ${isDS ? "celula-fds" : ""}" title="${t.hora_entrada?.slice(0,5) || ""} â€“ ${t.hora_saida?.slice(0,5) || ""}">${label}</td>`;
+    }).join("");
+
+    linhas += `
+      <tr>
+        <td class="sticky-col colab-nome-mensal">${colab.nome}</td>
+        ${celulas}
+        <td class="mensal-resumo"><strong>${minutosParaHHMM(totalMin)}</strong></td>
+        <td class="mensal-resumo">${qtdTrabalha}T / ${qtdFolgas}F</td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("mensal-table-wrapper").innerHTML = `
+    <table class="tabela-mensal">
+      <thead>
+        <tr>
+          <th class="sticky-col">Colaborador</th>
+          ${thDias}
+          <th>Total Horas</th>
+          <th>T / F</th>
+        </tr>
+      </thead>
+      <tbody>${linhas}</tbody>
+    </table>
+  `;
+}
+
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\js\auth.js =====
+
+/**
+ * auth.js â€” Controle de autenticaÃ§Ã£o e permissÃµes
+ *
+ * Perfis:
+ *   "admin"   â†’ acesso total
+ *   "usuario" â†’ somente visualizaÃ§Ã£o das abas Escala Semanal e Mensal
+ */
+
+let perfilAtual = null; // "admin" | "usuario"
+
+// =====================================================================
+// INICIALIZAÃ‡ÃƒO â€” deve ser chamada antes de qualquer coisa no app.js
+// =====================================================================
+async function inicializarAuth() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+
+  if (!session) {
+    window.location.replace("login.html");
+    return false;
+  }
+
+  // Busca o perfil do usuÃ¡rio logado
+  const { data: perfil, error } = await supabaseClient
+    .from("perfis_usuario")
+    .select("perfil, nome_exibicao")
+    .eq("user_id", session.user.id)
+    .maybeSingle();
+
+  if (error || !perfil) {
+    // UsuÃ¡rio autenticado mas sem perfil cadastrado â€” nega acesso
+    await supabaseClient.auth.signOut();
+    window.location.replace("login.html");
+    return false;
+  }
+
+  perfilAtual = perfil.perfil;
+
+  // Revela o body apenas apÃ³s confirmar sessÃ£o vÃ¡lida
+  document.body.style.visibility = "visible";
+
+  renderizarTopbarAuth(session.user.email, perfil.nome_exibicao, perfil.perfil);
+  aplicarPermissoes(perfil.perfil);
+
+  // Redireciona para login se a sessÃ£o expirar
+  supabaseClient.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_OUT") window.location.replace("login.html");
+  });
+
+  return true;
+}
+
+// =====================================================================
+// TOPBAR â€” injeta nome, badge de perfil e botÃ£o de logout
+// =====================================================================
+function renderizarTopbarAuth(email, nomeExibicao, perfil) {
+  const topbar = document.querySelector(".topbar");
+  if (!topbar) return;
+
+  const badgeClasse = perfil === "admin" ? "badge-admin" : "badge-usuario";
+  const badgeLabel  = perfil === "admin" ? "Admin" : "UsuÃ¡rio";
+  const nome = nomeExibicao || email;
+
+  const authEl = document.createElement("div");
+  authEl.className = "topbar-auth no-print";
+  authEl.innerHTML = `
+    <span class="auth-usuario">
+      <span class="auth-nome">${nome}</span>
+      <span class="auth-badge ${badgeClasse}">${badgeLabel}</span>
+    </span>
+    <button id="btn-logout" class="btn btn-logout">Sair</button>
+  `;
+  topbar.appendChild(authEl);
+
+  document.getElementById("btn-logout").addEventListener("click", async () => {
+    await supabaseClient.auth.signOut();
+    window.location.replace("login.html");
+  });
+}
+
+// =====================================================================
+// PERMISSÃ•ES â€” oculta/desabilita elementos conforme o perfil
+// =====================================================================
+function aplicarPermissoes(perfil) {
+  if (perfil === "admin") return; // admin vÃª tudo
+
+  // â”€â”€ Abas: esconde Colaboradores, Empresas e UsuÃ¡rios â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    if (["colaboradores", "empresas", "usuarios"].includes(btn.dataset.tab)) {
+      btn.style.display = "none";
+    }
+  });
+
+  // â”€â”€ SeÃ§Ãµes: esconde o conteÃºdo das abas restritas â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  const tabsRestritas = ["tab-colaboradores", "tab-empresas", "tab-usuarios"];
+  tabsRestritas.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
+
+  // â”€â”€ Escala Semanal: remove botÃµes de ediÃ§Ã£o â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  const botoesEdicao = [
+    "btn-gerar-escala",
+    "btn-copiar-anterior",
+    "btn-limpar-semana",
+  ];
+  botoesEdicao.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
+
+  // â”€â”€ Bloqueia abertura do modal de turno ao clicar nas cÃ©lulas â”€â”€â”€â”€â”€â”€â”€
+  window._usuarioSomenteLeitura = true;
+}
+
+// =====================================================================
+// HELPER â€” verifica permissÃ£o em tempo de execuÃ§Ã£o (uso no app.js)
+// =====================================================================
+function isAdmin() {
+  return perfilAtual === "admin";
+}
+
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\js\calculations.js =====
+
+// Converte string "HH:MM" para minutos inteiros (ex: "42:00" -> 2520)
+function hhmmParaMinutos(hhmm) {
+  if (!hhmm || !hhmm.includes(":")) return 0;
+  const [h, m] = hhmm.split(":").map(Number);
+  return (h * 60) + (m || 0);
+}
+
+// Converte minutos inteiros para "HH:MM" (suporta valores negativos como "-02:15")
+function minutosParaHHMM(totalMinutos) {
+  const sinal = totalMinutos < 0 ? "-" : "";
+  const absMin = Math.abs(Math.round(totalMinutos));
+  const horas = Math.floor(absMin / 60);
+  const mins = absMin % 60;
+  return `${sinal}${String(horas).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+}
+
+// Calcula horas lÃ­quidas trabalhadas no dia em minutos
+function calcularMinutosTurno(turno) {
+  if (!turno || (turno.tipo_status !== "TRABALHA" && turno.tipo_status !== "DOBRA")) {
+    return 0;
+  }
+  const inicio = hhmmParaMinutos(turno.hora_entrada);
+  let fim = hhmmParaMinutos(turno.hora_saida);
+  if (fim < inicio) fim += 1440; // Caso passe da meia-noite
+
+  const bruto = fim - inicio;
+  const intervalo = Number(turno.intervalo_minutos || 0);
+  return Math.max(0, bruto - intervalo);
+}
+
+// Valida regras operacionais e trabalhistas de um turno
+function validarTurno(turno, empresa, diaSemanaIndex) {
+  const alertas = [];
+  if (!turno || (turno.tipo_status !== "TRABALHA" && turno.tipo_status !== "DOBRA")) {
+    return alertas;
+  }
+
+  const isDomingo = diaSemanaIndex === 6;
+  const aberturaLoja = hhmmParaMinutos(isDomingo ? empresa.abertura_dom : empresa.abertura_seg_sab);
+  const fechamentoLoja = hhmmParaMinutos(isDomingo ? empresa.fechamento_dom : empresa.fechamento_seg_sab);
+
+  const entrada = hhmmParaMinutos(turno.hora_entrada);
+  const saida = hhmmParaMinutos(turno.hora_saida);
+  const duracaoBruta = saida - entrada;
+  const intervalo = Number(turno.intervalo_minutos || 0);
+
+  if (entrada < aberturaLoja) {
+    alertas.push("Entra antes da loja abrir");
+  }
+  if (saida > fechamentoLoja) {
+    alertas.push("Sai apÃ³s loja fechar");
+  }
+  if (duracaoBruta > 360 && intervalo === 0) {
+    alertas.push("Turno > 6h sem intervalo");
+  }
+  if (duracaoBruta <= 360 && intervalo > 0) {
+    alertas.push("Turno â‰¤ 6h com almoÃ§o");
+  }
+
+  return alertas;
+}
+
+// Paleta de cores para badges de funÃ§Ã£o â€” determinÃ­stica por texto
+const PALETA_FUNCAO = [
+  { bg: "#dbeafe", text: "#1e40af" }, // azul
+  { bg: "#fce7f3", text: "#9d174d" }, // rosa
+  { bg: "#d1fae5", text: "#065f46" }, // verde
+  { bg: "#fef3c7", text: "#92400e" }, // Ã¢mbar
+  { bg: "#ede9fe", text: "#5b21b6" }, // violeta
+  { bg: "#ffedd5", text: "#9a3412" }, // laranja
+  { bg: "#cffafe", text: "#155e75" }, // ciano
+  { bg: "#fce7f3", text: "#831843" }, // framboesa
+  { bg: "#ecfccb", text: "#3f6212" }, // lima
+  { bg: "#e0e7ff", text: "#3730a3" }, // Ã­ndigo
+  { bg: "#fdf4ff", text: "#7e22ce" }, // pÃºrpura
+  { bg: "#fff1f2", text: "#9f1239" }, // vermelho suave
+];
+
+function corParaFuncao(funcao) {
+  if (!funcao) return PALETA_FUNCAO[0];
+  let hash = 0;
+  for (let i = 0; i < funcao.length; i++) {
+    hash = (hash * 31 + funcao.charCodeAt(i)) >>> 0;
+  }
+  return PALETA_FUNCAO[hash % PALETA_FUNCAO.length];
+}
+
+function badgeFuncao(funcao) {
+  const cor = corParaFuncao(funcao);
+  return `<span class="badge-funcao" style="background:${cor.bg};color:${cor.text}">${funcao}</span>`;
+}
+
+// Retorna array com as 7 datas (YYYY-MM-DD) a partir da segunda-feira
+function gerarDiasDaSemana(dataSegundaStr) {
+  const dias = [];
+  const nomes = ["Seg", "Ter", "Qua", "Qui", "Sex", "SÃ¡b", "Dom"];
+  const base = new Date(dataSegundaStr + "T00:00:00");
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(base);
+    d.setDate(base.getDate() + i);
+    const iso = d.toISOString().split("T")[0];
+    const br = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
+    dias.push({ index: i, nome: nomes[i], iso, br });
+  }
+  return dias;
+}
+
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\js\supabaseClient.js =====
+
+// Substitua pelos dados do seu projeto no painel do Supabase (Settings > API)
+const SUPABASE_URL = "https://tfdgjtzokgrcsdyjnbvy.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_5-MblfVgN32pxoUPpmuqEg_cqi8CBrg";
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\js\usuarios.js =====
+
+/**
+ * usuarios.js â€” Gerenciamento de usuÃ¡rios do sistema (somente admin)
+ *
+ * Fluxo:
+ *   1. Admin cria o usuÃ¡rio via Supabase Auth (signUp com autoconfirm)
+ *   2. O perfil Ã© inserido em perfis_usuario com o UUID gerado
+ *   3. A lista exibe todos os perfis com nome, e-mail, perfil e data
+ *   4. Admin pode editar nome/perfil/senha ou excluir o usuÃ¡rio
+ *
+ * IMPORTANTE: para criar/excluir usuÃ¡rios via client-side Ã© necessÃ¡rio
+ * que o projeto Supabase tenha "Enable email confirmations" DESATIVADO
+ * em Authentication > Settings, ou usar uma Edge Function com service key.
+ * Aqui usamos signUp direto â€” funciona quando confirmaÃ§Ã£o estÃ¡ desativada.
+ */
+
+let usuarioEditandoId = null; // perfis_usuario.id do registro em ediÃ§Ã£o
+
+// =====================================================================
+// INICIALIZAÃ‡ÃƒO â€” chamada pelo app.js apÃ³s auth
+// =====================================================================
+async function inicializarUsuarios() {
+  document.getElementById("form-usuario").addEventListener("submit", criarUsuario);
+  document.getElementById("form-editar-usuario").addEventListener("submit", salvarEdicaoUsuario);
+  await carregarUsuarios();
+}
+
+// =====================================================================
+// LISTAR
+// =====================================================================
+async function carregarUsuarios() {
+  const { data, error } = await supabaseClient
+    .from("perfis_usuario")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) return console.error("Erro ao carregar usuÃ¡rios:", error.message);
+
+  const tbody = document.getElementById("lista-usuarios");
+  tbody.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="color:var(--text-muted)">Nenhum usuÃ¡rio cadastrado.</td></tr>`;
+    return;
+  }
+
+  data.forEach((u) => {
+    const badgeClasse = u.perfil === "admin" ? "badge-admin" : "badge-usuario";
+    const badgeLabel  = u.perfil === "admin" ? "Admin" : "UsuÃ¡rio";
+    const data_br = new Date(u.created_at).toLocaleDateString("pt-BR");
+
+    tbody.innerHTML += `
+      <tr>
+        <td><strong>${u.nome_exibicao || "â€”"}</strong></td>
+        <td>${u.email || "â€”"}</td>
+        <td><span class="auth-badge ${badgeClasse}">${badgeLabel}</span></td>
+        <td>${data_br}</td>
+        <td class="acoes-cell">
+          <button class="btn btn-secondary btn-sm" onclick="abrirModalUsuario('${u.id}')">âœï¸ Editar</button>
+          <button class="btn btn-danger btn-sm" onclick="excluirUsuario('${u.id}', '${u.user_id}')">Excluir</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+// =====================================================================
+// CRIAR
+// =====================================================================
+async function criarUsuario(e) {
+  e.preventDefault();
+
+  const nome   = document.getElementById("usuario-nome").value.trim();
+  const email  = document.getElementById("usuario-email").value.trim();
+  const senha  = document.getElementById("usuario-senha").value;
+  const perfil = document.getElementById("usuario-perfil").value;
+
+  const feedbackEl = document.getElementById("usuario-feedback");
+  feedbackEl.className = "usuario-feedback hidden";
+  feedbackEl.textContent = "";
+
+  // Cria o usuÃ¡rio no Supabase Auth
+  const { data: authData, error: authError } = await supabaseClient.auth.signUp({
+    email,
+    password: senha,
+  });
+
+  if (authError) {
+    mostrarFeedback(feedbackEl, "erro", "Erro ao criar usuÃ¡rio: " + traduzirErroAuth(authError.message));
+    return;
+  }
+
+  const userId = authData.user?.id;
+  if (!userId) {
+    mostrarFeedback(feedbackEl, "erro", "UsuÃ¡rio criado mas ID nÃ£o retornado. Verifique o painel do Supabase.");
+    return;
+  }
+
+  // Insere o perfil
+  const { error: perfilError } = await supabaseClient.from("perfis_usuario").insert([{
+    user_id: userId,
+    perfil,
+    nome_exibicao: nome,
+    email,
+  }]);
+
+  if (perfilError) {
+    mostrarFeedback(feedbackEl, "erro", "UsuÃ¡rio Auth criado, mas erro ao salvar perfil: " + perfilError.message);
+    return;
+  }
+
+  mostrarFeedback(feedbackEl, "sucesso", `UsuÃ¡rio "${nome}" criado com sucesso!`);
+  document.getElementById("form-usuario").reset();
+  await carregarUsuarios();
+}
+
+// =====================================================================
+// EDITAR
+// =====================================================================
+function abrirModalUsuario(id) {
+  // Busca os dados do perfil a partir da lista jÃ¡ carregada no DOM
+  supabaseClient
+    .from("perfis_usuario")
+    .select("*")
+    .eq("id", id)
+    .single()
+    .then(({ data, error }) => {
+      if (error || !data) return alert("Erro ao carregar usuÃ¡rio.");
+      usuarioEditandoId = data.id;
+      document.getElementById("edit-usuario-id").value = data.id;
+      document.getElementById("edit-usuario-nome").value = data.nome_exibicao || "";
+      document.getElementById("edit-usuario-perfil").value = data.perfil;
+      document.getElementById("edit-usuario-senha").value = "";
+      document.getElementById("modal-usuario").classList.remove("hidden");
+    });
+}
+
+function fecharModalUsuario() {
+  document.getElementById("modal-usuario").classList.add("hidden");
+  usuarioEditandoId = null;
+}
+
+async function salvarEdicaoUsuario(e) {
+  e.preventDefault();
+  const id    = document.getElementById("edit-usuario-id").value;
+  const nome  = document.getElementById("edit-usuario-nome").value.trim();
+  const perfil = document.getElementById("edit-usuario-perfil").value;
+  const senha = document.getElementById("edit-usuario-senha").value;
+
+  // Atualiza o perfil
+  const { error: perfilError } = await supabaseClient
+    .from("perfis_usuario")
+    .update({ nome_exibicao: nome, perfil })
+    .eq("id", id);
+
+  if (perfilError) return alert("Erro ao atualizar perfil: " + perfilError.message);
+
+  // Atualiza a senha se preenchida
+  if (senha) {
+    const { error: senhaError } = await supabaseClient.auth.updateUser({ password: senha });
+    if (senhaError) return alert("Perfil salvo, mas erro ao alterar senha: " + senhaError.message);
+  }
+
+  fecharModalUsuario();
+  await carregarUsuarios();
+}
+
+// =====================================================================
+// EXCLUIR
+// =====================================================================
+async function excluirUsuario(perfilId, userId) {
+  if (!confirm("Excluir este usuÃ¡rio? Ele perderÃ¡ o acesso ao sistema.")) return;
+
+  // Remove o perfil (a deleÃ§Ã£o em auth.users exige service_role key â€” nÃ£o disponÃ­vel no client)
+  // Remover o perfil jÃ¡ basta para bloquear o acesso, pois inicializarAuth() nega sem perfil
+  const { error } = await supabaseClient
+    .from("perfis_usuario")
+    .delete()
+    .eq("id", perfilId);
+
+  if (error) return alert("Erro ao excluir usuÃ¡rio: " + error.message);
+  await carregarUsuarios();
+}
+
+// =====================================================================
+// HELPERS
+// =====================================================================
+function mostrarFeedback(el, tipo, msg) {
+  el.textContent = msg;
+  el.className = `usuario-feedback usuario-feedback-${tipo}`;
+}
+
+function traduzirErroAuth(msg) {
+  const map = {
+    "User already registered": "Este e-mail jÃ¡ estÃ¡ cadastrado.",
+    "Password should be at least 6 characters": "A senha deve ter no mÃ­nimo 6 caracteres.",
+    "Unable to validate email address: invalid format": "Formato de e-mail invÃ¡lido.",
+  };
+  return map[msg] || msg;
+}
+
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\index.html =====
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GestÃ£o de Escalas 5x2</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body.aguardando-auth { visibility: hidden; }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <h1>GestÃ£o de Escalas 5x2</h1>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="escala">Escala Semanal</button>
+      <button class="tab-btn" data-tab="mensal">Escala Mensal</button>
+      <button class="tab-btn" data-tab="colaboradores">Colaboradores</button>
+      <button class="tab-btn" data-tab="empresas">Empresas / Lojas</button>
+      <button class="tab-btn tab-admin-only" data-tab="usuarios">UsuÃ¡rios</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== ABA 1: ESCALA SEMANAL ==================== -->
+    <section id="tab-escala" class="tab-content active">
+      <div class="toolbar no-print">
+        <div class="filters">
+          <div class="form-group">
+            <label for="select-empresa">Empresa / Loja</label>
+            <select id="select-empresa"></select>
+          </div>
+          <div class="form-group">
+            <label for="input-semana">InÃ­cio da Semana (Segunda-feira)</label>
+            <input type="date" id="input-semana" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btn-gerar-escala" class="btn btn-success">âš¡ Gerar Escala AutomÃ¡tica</button>
+          <button id="btn-copiar-anterior" class="btn btn-secondary">Copiar Semana Anterior</button>
+          <button id="btn-limpar-semana" class="btn btn-danger">ðŸ—‘ï¸ Limpar Semana</button>
+          <button onclick="window.print()" class="btn btn-primary">Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <!-- CabeÃ§alho informativo da escala (aparece na impressÃ£o) -->
+      <div id="escala-header-info" class="escala-info-box"></div>
+
+      <!-- Legenda -->
+      <div class="legenda">
+        <span><i class="dot dot-trabalha"></i> Trabalha</span>
+        <span><i class="dot dot-dobra"></i> Dobra (Estendido)</span>
+        <span><i class="dot dot-folga"></i> Folga</span>
+        <span><i class="dot dot-feriado"></i> Feriado / Fechada</span>
+        <span>âš ï¸ Alerta de horÃ¡rio/intervalo</span>
+      </div>
+
+      <!-- Tabela Responsiva -->
+      <div class="table-wrapper">
+        <table id="tabela-escala">
+          <thead>
+            <tr id="escala-thead-row">
+              <th class="sticky-col">Colaborador</th>
+              <th>FunÃ§Ã£o</th>
+              <th>Seg</th>
+              <th>Ter</th>
+              <th>Qua</th>
+              <th>Qui</th>
+              <th>Sex</th>
+              <th>SÃ¡b</th>
+              <th>Dom</th>
+              <th>Total</th>
+              <th>Meta</th>
+              <th>Saldo</th>
+              <th>Folgas</th>
+            </tr>
+          </thead>
+          <tbody id="escala-tbody"></tbody>
+          <tfoot>
+            <tr id="escala-tfoot-cobertura"></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: ESCALA MENSAL ==================== -->
+    <section id="tab-mensal" class="tab-content">
+      <div class="toolbar no-print">
+        <div class="filters">
+          <div class="form-group">
+            <label for="select-empresa-mensal">Empresa / Loja</label>
+            <select id="select-empresa-mensal"></select>
+          </div>
+          <div class="form-group">
+            <label for="input-mes">MÃªs de ReferÃªncia</label>
+            <input type="month" id="input-mes" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btn-carregar-mensal" class="btn btn-primary">Visualizar MÃªs</button>
+          <button onclick="window.print()" class="btn btn-secondary">Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div id="mensal-header-info" class="escala-info-box"></div>
+
+      <div class="legenda">
+        <span><i class="dot dot-trabalha"></i> Trabalha</span>
+        <span><i class="dot dot-dobra"></i> Dobra</span>
+        <span><i class="dot dot-folga"></i> Folga</span>
+        <span><i class="dot dot-feriado"></i> Feriado</span>
+      </div>
+
+      <div class="table-wrapper" id="mensal-table-wrapper">
+        <p style="padding:1rem;color:var(--text-muted);">Selecione uma empresa e um mÃªs para visualizar.</p>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: COLABORADORES ==================== -->
+    <section id="tab-colaboradores" class="tab-content">
+      <div class="card">
+        <h2>Cadastrar Colaborador</h2>
+        <form id="form-colaborador" class="grid-form">
+          <div class="form-group">
+            <label>Empresa</label>
+            <select id="colab-empresa" required></select>
+          </div>
+          <div class="form-group">
+            <label>Nome Completo</label>
+            <input type="text" id="colab-nome" placeholder="Ex: Maria Cristina" required />
+          </div>
+          <div class="form-group">
+            <label>FunÃ§Ã£o / Cargo</label>
+            <input type="text" id="colab-funcao" placeholder="Ex: Vendedora" required />
+          </div>
+          <div class="form-group">
+            <label>Meta Semanal (HH:MM)</label>
+            <input type="text" id="colab-meta" value="42:00" placeholder="42:00" required />
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-primary">Salvar Colaborador</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Equipe Cadastrada</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>FunÃ§Ã£o</th>
+                <th>Empresa</th>
+                <th>Meta Semanal</th>
+                <th>AÃ§Ãµes</th>
+              </tr>
+            </thead>
+            <tbody id="lista-colaboradores"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: EMPRESAS ==================== -->
+    <section id="tab-empresas" class="tab-content">
+      <div class="card">
+        <h2>Cadastrar Empresa / Loja</h2>
+        <form id="form-empresa" class="grid-form">
+          <div class="form-group">
+            <label>Nome da Loja</label>
+            <input type="text" id="emp-nome" placeholder="Ex: Loja Centro" required />
+          </div>
+          <div class="form-group">
+            <label>Abertura (Seg a SÃ¡b)</label>
+            <input type="time" id="emp-abertura-sem" value="08:00" required />
+          </div>
+          <div class="form-group">
+            <label>Fechamento (Seg a SÃ¡b)</label>
+            <input type="time" id="emp-fechamento-sem" value="20:00" required />
+          </div>
+          <div class="form-group">
+            <label>Abertura (Domingo)</label>
+            <input type="time" id="emp-abertura-dom" value="08:00" required />
+          </div>
+          <div class="form-group">
+            <label>Fechamento (Domingo)</label>
+            <input type="time" id="emp-fechamento-dom" value="14:00" required />
+          </div>
+          <div class="form-group">
+            <label>Meta Semanal PadrÃ£o (HH:MM)</label>
+            <input type="text" id="emp-meta" value="42:00" required />
+          </div>
+          <div class="form-group">
+            <label>Desconto por Feriado (HH:MM)</label>
+            <input type="text" id="emp-desconto-feriado" value="08:24" required />
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-primary">Salvar Empresa</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Empresas Cadastradas</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Loja</th>
+                <th>Segâ€“SÃ¡b</th>
+                <th>Domingo</th>
+                <th>Meta PadrÃ£o</th>
+                <th>Desc. Feriado</th>
+                <th>AÃ§Ãµes</th>
+              </tr>
+            </thead>
+            <tbody id="lista-empresas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== ABA 5: USUÃRIOS (admin only) ==================== -->
+    <section id="tab-usuarios" class="tab-content tab-admin-only">
+
+      <div class="card">
+        <h2>Criar UsuÃ¡rio do Sistema</h2>
+        <form id="form-usuario" class="grid-form">
+          <div class="form-group">
+            <label>Nome de ExibiÃ§Ã£o</label>
+            <input type="text" id="usuario-nome" placeholder="Ex: JoÃ£o Silva" required />
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="usuario-email" placeholder="joao@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>Senha</label>
+            <input type="password" id="usuario-senha" placeholder="MÃ­nimo 6 caracteres" required minlength="6" />
+          </div>
+          <div class="form-group">
+            <label>Perfil de Acesso</label>
+            <select id="usuario-perfil" required>
+              <option value="usuario">UsuÃ¡rio â€” somente visualizaÃ§Ã£o</option>
+              <option value="admin">Administrador â€” acesso total</option>
+            </select>
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-primary">Criar UsuÃ¡rio</button>
+          </div>
+        </form>
+        <div id="usuario-feedback" class="usuario-feedback hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>UsuÃ¡rios Cadastrados</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Perfil</th>
+                <th>Criado em</th>
+                <th>AÃ§Ãµes</th>
+              </tr>
+            </thead>
+            <tbody id="lista-usuarios"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL DE EDIÃ‡ÃƒO DE TURNO ==================== -->
+  <div id="modal-turno" class="modal hidden no-print">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-titulo">Editar Turno</h3>
+        <button id="btn-fechar-modal" class="btn-close">&times;</button>
+      </div>
+      <form id="form-turno">
+        <div class="form-group">
+          <label>Status do Dia</label>
+          <select id="turno-status">
+            <option value="TRABALHA">Trabalha (Normal)</option>
+            <option value="DOBRA">Dobra (Turno Estendido)</option>
+            <option value="FOLGA">Folga</option>
+            <option value="FERIADO">Feriado / Loja Fechada</option>
+          </select>
+        </div>
+
+        <div id="campos-horario">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Hora Entrada</label>
+              <input type="time" id="turno-entrada" />
+            </div>
+            <div class="form-group">
+              <label>Hora SaÃ­da</label>
+              <input type="time" id="turno-saida" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Intervalo / AlmoÃ§o</label>
+            <select id="turno-intervalo">
+              <option value="0">Sem almoÃ§o (00:00)</option>
+              <option value="15">15 minutos (00:15)</option>
+              <option value="60" selected>1 hora (01:00)</option>
+              <option value="90">1h30 (01:30)</option>
+              <option value="120">2 horas (02:00)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-limpar-turno" class="btn btn-danger">Limpar CÃ©lula</button>
+          <button type="submit" class="btn btn-primary">Salvar Turno</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDITAR EMPRESA ==================== -->
+  <div id="modal-empresa" class="modal hidden no-print">
+    <div class="modal-content modal-content-wide">
+      <div class="modal-header">
+        <h3>Editar Empresa</h3>
+        <button onclick="fecharModalEmpresa()" class="btn-close">&times;</button>
+      </div>
+      <form id="form-editar-empresa" class="grid-form">
+        <input type="hidden" id="edit-emp-id" />
+        <div class="form-group">
+          <label>Nome da Loja</label>
+          <input type="text" id="edit-emp-nome" required />
+        </div>
+        <div class="form-group">
+          <label>Abertura (Seg a SÃ¡b)</label>
+          <input type="time" id="edit-emp-abertura-sem" required />
+        </div>
+        <div class="form-group">
+          <label>Fechamento (Seg a SÃ¡b)</label>
+          <input type="time" id="edit-emp-fechamento-sem" required />
+        </div>
+        <div class="form-group">
+          <label>Abertura (Domingo)</label>
+          <input type="time" id="edit-emp-abertura-dom" required />
+        </div>
+        <div class="form-group">
+          <label>Fechamento (Domingo)</label>
+          <input type="time" id="edit-emp-fechamento-dom" required />
+        </div>
+        <div class="form-group">
+          <label>Meta Semanal PadrÃ£o (HH:MM)</label>
+          <input type="text" id="edit-emp-meta" required />
+        </div>
+        <div class="form-group">
+          <label>Desconto por Feriado (HH:MM)</label>
+          <input type="text" id="edit-emp-desconto-feriado" required />
+        </div>
+        <div class="form-group align-end" style="grid-column:1/-1">
+          <button type="submit" class="btn btn-primary">Salvar AlteraÃ§Ãµes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDITAR COLABORADOR ==================== -->
+  <div id="modal-colaborador" class="modal hidden no-print">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Editar Colaborador</h3>
+        <button onclick="fecharModalColaborador()" class="btn-close">&times;</button>
+      </div>
+      <form id="form-editar-colaborador">
+        <input type="hidden" id="edit-colab-id" />
+        <div class="form-group">
+          <label>Empresa</label>
+          <select id="edit-colab-empresa" required></select>
+        </div>
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" id="edit-colab-nome" required />
+        </div>
+        <div class="form-group">
+          <label>FunÃ§Ã£o / Cargo</label>
+          <input type="text" id="edit-colab-funcao" required />
+        </div>
+        <div class="form-group">
+          <label>Meta Semanal (HH:MM)</label>
+          <input type="text" id="edit-colab-meta" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="fecharModalColaborador()" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar AlteraÃ§Ãµes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL GERAR ESCALA AUTOMÃTICA ==================== -->
+  <div id="modal-gerar" class="modal hidden no-print">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>âš¡ Gerar Escala AutomÃ¡tica 5Ã—2</h3>
+        <button onclick="fecharModalGerar()" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-info">
+          A escala 5Ã—2 distribui <strong>5 dias de trabalho</strong> e <strong>2 dias de folga</strong> para cada colaborador por semana.
+          O sistema distribuirÃ¡ as folgas de forma que a loja tenha cobertura todos os dias.
+        </p>
+
+        <div class="form-group">
+          <label>HorÃ¡rio PadrÃ£o de Entrada</label>
+          <input type="time" id="gerar-entrada" value="08:00" />
+        </div>
+        <div class="form-group">
+          <label>HorÃ¡rio PadrÃ£o de SaÃ­da</label>
+          <input type="time" id="gerar-saida" value="17:24" />
+        </div>
+        <div class="form-group">
+          <label>Intervalo / AlmoÃ§o</label>
+          <select id="gerar-intervalo">
+            <option value="0">Sem almoÃ§o (00:00)</option>
+            <option value="15">15 minutos (00:15)</option>
+            <option value="60" selected>1 hora (01:00)</option>
+            <option value="90">1h30 (01:30)</option>
+            <option value="120">2 horas (02:00)</option>
+          </select>
+        </div>
+
+        <div class="gerar-aviso" id="gerar-aviso-sobrescrita">
+          âš ï¸ <strong>AtenÃ§Ã£o:</strong> os turnos jÃ¡ cadastrados nesta semana serÃ£o substituÃ­dos.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="fecharModalGerar()" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="btn-confirmar-gerar" class="btn btn-success">Gerar Escala</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDITAR USUÃRIO ==================== -->
+  <div id="modal-usuario" class="modal hidden no-print">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Editar UsuÃ¡rio</h3>
+        <button onclick="fecharModalUsuario()" class="btn-close">&times;</button>
+      </div>
+      <form id="form-editar-usuario">
+        <input type="hidden" id="edit-usuario-id" />
+        <div class="form-group">
+          <label>Nome de ExibiÃ§Ã£o</label>
+          <input type="text" id="edit-usuario-nome" required />
+        </div>
+        <div class="form-group">
+          <label>Perfil de Acesso</label>
+          <select id="edit-usuario-perfil" required>
+            <option value="usuario">UsuÃ¡rio â€” somente visualizaÃ§Ã£o</option>
+            <option value="admin">Administrador â€” acesso total</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nova Senha <span style="font-weight:400;color:var(--text-muted)">(deixe em branco para manter)</span></label>
+          <input type="password" id="edit-usuario-senha" placeholder="Nova senha (opcional)" minlength="6" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="fecharModalUsuario()" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar AlteraÃ§Ãµes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/usuarios.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\login.html =====
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login â€” GestÃ£o de Escalas 5x2</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="login-page">
+
+  <div class="login-wrapper">
+    <div class="login-card">
+
+      <div class="login-brand">
+        <div class="login-logo">
+          <img src="img/logo.png" alt="Aleatory" class="login-logo-img" />
+        </div>
+        <p class="login-subtitulo">Lojas Aleatory Teresina</p>
+        <p class="login-sistema">Escala de FuncionÃ¡rios</p>
+      </div>
+
+      <form id="form-login">
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input
+            type="email"
+            id="login-email"
+            placeholder="seu@email.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="login-senha">Senha</label>
+          <div class="input-senha-wrapper">
+            <input
+              type="password"
+              id="login-senha"
+              placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" id="btn-ver-senha" class="btn-ver-senha" title="Mostrar senha">ðŸ‘ï¸</button>
+          </div>
+        </div>
+
+        <div id="login-erro" class="login-erro hidden"></div>
+
+        <button type="submit" id="btn-entrar" class="btn btn-primary btn-login">
+          Entrar
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="js/supabaseClient.js"></script>
+  <script>
+    // Se jÃ¡ hÃ¡ sessÃ£o ativa, vai direto pro sistema
+    (async () => {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) window.location.replace("index.html");
+    })();
+
+    // Toggle mostrar/esconder senha
+    document.getElementById("btn-ver-senha").addEventListener("click", () => {
+      const input = document.getElementById("login-senha");
+      input.type = input.type === "password" ? "text" : "password";
+    });
+
+    // Submit do login
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const senha = document.getElementById("login-senha").value;
+      const btnEntrar = document.getElementById("btn-entrar");
+      const erroEl = document.getElementById("login-erro");
+
+      erroEl.classList.add("hidden");
+      erroEl.textContent = "";
+      btnEntrar.disabled = true;
+      btnEntrar.textContent = "Entrandoâ€¦";
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password: senha });
+
+      if (error) {
+        const msgs = {
+          "Invalid login credentials": "E-mail ou senha incorretos.",
+          "Email not confirmed": "Confirme seu e-mail antes de entrar.",
+        };
+        erroEl.textContent = msgs[error.message] || "Erro ao entrar. Tente novamente.";
+        erroEl.classList.remove("hidden");
+        btnEntrar.disabled = false;
+        btnEntrar.textContent = "Entrar";
+        return;
+      }
+
+      window.location.replace("index.html");
+    });
+  </script>
+</body>
+</html>
+
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\README.md =====
+
+# Sistema Web de GestÃ£o de Escalas 5x2 (HTML, CSS, JS + Supabase)
+
+## Como configurar e rodar
+
+1. **Crie um projeto no Supabase:** Acesse [supabase.com](https://supabase.com/) e crie um novo projeto.
+2. **Crie as tabelas no banco:** No painel do Supabase, acesse **SQL Editor**, cole o conteÃºdo do arquivo `schema.sql` e clique em **Run**.
+3. **Configure as chaves de acesso:** No painel do Supabase, acesse **Project Settings > API**, copie a `Project URL` e a chave `anon public` e cole no arquivo `js/supabaseClient.js`.
+4. **Execute o sistema:** Abra o arquivo `index.html` no navegador (recomendado usar a extensÃ£o *Live Server* do VS Code).
+
+## Estrutura de Arquivos
+- `index.html`: Interface principal (Escala Semanal, Colaboradores, Empresas e Modal de Turnos).
+- `css/style.css`: Estilos responsivos (Desktop, Mobile e ImpressÃ£o A4 Paisagem).
+- `js/supabaseClient.js`: ConexÃ£o com o banco de dados Supabase.
+- `js/calculations.js`: CÃ¡lculos de horas lÃ­quidas, saldo, metas e alertas trabalhistas/operacionais.
+- `js/app.js`: Regras de interface, CRUD no banco e renderizaÃ§Ã£o da grade.
+- `schema.sql`: Script SQL completo para criaÃ§Ã£o das tabelas no Supabase.
+
+===== C:\Users\jferreira\Desktop\Sites\sistema-escala\schema.sql =====
+
+-- 1. Tabela de Empresas / Lojas
+CREATE TABLE empresas (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  nome TEXT NOT NULL,
+  abertura_seg_sab TIME NOT NULL DEFAULT '08:00',
+  fechamento_seg_sab TIME NOT NULL DEFAULT '20:00',
+  abertura_dom TIME NOT NULL DEFAULT '08:00',
+  fechamento_dom TIME NOT NULL DEFAULT '14:00',
+  meta_semanal_minutos INTEGER NOT NULL DEFAULT 2520, -- 42h00 = 2520 min
+  desconto_feriado_minutos INTEGER NOT NULL DEFAULT 504, -- 8h24 = 504 min
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 2. Tabela de Colaboradores
+CREATE TABLE colaboradores (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  empresa_id UUID REFERENCES empresas(id) ON DELETE CASCADE,
+  nome TEXT NOT NULL,
+  funcao TEXT NOT NULL, -- Ex: 'VENDEDORA', 'GERENTE'
+  meta_individual_minutos INTEGER NOT NULL DEFAULT 2520, -- Permite exceÃ§Ãµes (ex: 32h = 1920 min)
+  ativo BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 3. Tabela de Semanas de Escala (CabeÃ§alho da semana)
+CREATE TABLE escalas_semanais (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  empresa_id UUID REFERENCES empresas(id) ON DELETE CASCADE,
+  data_inicio DATE NOT NULL, -- Sempre a segunda-feira da semana (ex: '2026-12-14')
+  observacoes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(empresa_id, data_inicio)
+);
+
+-- 4. Tabela de Turnos DiÃ¡rios (CÃ©lulas da grade)
+CREATE TABLE turnos_diarios (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  escala_id UUID REFERENCES escalas_semanais(id) ON DELETE CASCADE,
+  colaborador_id UUID REFERENCES colaboradores(id) ON DELETE CASCADE,
+  data_dia DATE NOT NULL,
+  tipo_status TEXT NOT NULL CHECK (tipo_status IN ('TRABALHA', 'DOBRA', 'FOLGA', 'FERIADO')),
+  hora_entrada TIME, -- Nulo se for FOLGA ou FERIADO
+  hora_saida TIME,   -- Nulo se for FOLGA ou FERIADO
+  intervalo_minutos INTEGER DEFAULT 0, -- Ex: 60 para 'almoÃ§o 1h', 0 para 'sem almoÃ§o'
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(escala_id, colaborador_id, data_dia)
+);
+
+-- 5. Tabela de HorÃ¡rios Especiais / Feriados por Loja (Ex: 24/12 e 31/12)
+CREATE TABLE horarios_especiais (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  empresa_id UUID REFERENCES empresas(id) ON DELETE CASCADE,
+  data_especial DATE NOT NULL,
+  fechada BOOLEAN DEFAULT FALSE, -- TRUE para 25/12 e 01/01
+  abertura TIME,
+  fechamento TIME,
+  descricao TEXT, -- Ex: 'VÃ©spera de Natal'
+  UNIQUE(empresa_id, data_especial)
+);
+
+-- Desativar RLS temporariamente para testes rÃ¡pidos (opcional: configurar polÃ­ticas Auth depois)
+ALTER TABLE empresas DISABLE ROW LEVEL SECURITY;
+ALTER TABLE colaboradores DISABLE ROW LEVEL SECURITY;
+ALTER TABLE escalas_semanais DISABLE ROW LEVEL SECURITY;
+ALTER TABLE turnos_diarios DISABLE ROW LEVEL SECURITY;
+ALTER TABLE horarios_especiais DISABLE ROW LEVEL SECURITY;
+
+-- =====================================================================
+-- 6. Perfis de UsuÃ¡rio (vinculados ao Supabase Auth)
+-- =====================================================================
+-- Execute este bloco no SQL Editor do Supabase apÃ³s habilitar Auth.
+--
+-- Para criar um usuÃ¡rio:
+--   1. No painel Supabase > Authentication > Users > Add User
+--   2. Insira e-mail e senha
+--   3. Copie o UUID gerado e insira na tabela abaixo com o perfil desejado
+--
+-- Perfis disponÃ­veis: 'admin' | 'usuario'
+
+CREATE TABLE perfis_usuario (
+  id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id     UUID NOT NULL UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
+  perfil      TEXT NOT NULL CHECK (perfil IN ('admin', 'usuario')) DEFAULT 'usuario',
+  nome_exibicao TEXT,
+  email       TEXT,
+  created_at  TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- RLS: cada usuÃ¡rio lÃª apenas o prÃ³prio perfil; somente admins gerenciam
+ALTER TABLE perfis_usuario ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "UsuÃ¡rio lÃª prÃ³prio perfil"
+  ON perfis_usuario FOR SELECT
+  USING (auth.uid() = user_id);
+
+-- Exemplo de inserÃ§Ã£o de um admin (substitua o UUID pelo gerado no Auth):
+-- INSERT INTO perfis_usuario (user_id, perfil, nome_exibicao)
+-- VALUES ('00000000-0000-0000-0000-000000000000', 'admin', 'Administrador');
+
+-- Exemplo de inserÃ§Ã£o de um usuÃ¡rio comum:
+-- INSERT INTO perfis_usuario (user_id, perfil, nome_exibicao)
+-- VALUES ('00000000-0000-0000-0000-000000000001', 'usuario', 'JoÃ£o Silva');
