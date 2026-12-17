@@ -35,6 +35,9 @@ async function inicializarAuth() {
 
   perfilAtual = perfil.perfil;
 
+  // Revela o body apenas após confirmar sessão válida
+  document.body.style.visibility = "visible";
+
   renderizarTopbarAuth(session.user.email, perfil.nome_exibicao, perfil.perfil);
   aplicarPermissoes(perfil.perfil);
 
