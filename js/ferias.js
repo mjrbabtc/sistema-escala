@@ -13,13 +13,8 @@ let feriasPorColaborador = new Map();
 // INICIALIZAÇÃO
 // =====================================================================
 async function inicializarFerias() {
-  document.getElementById("ferias-empresa").innerHTML =
-    empresas.map((e) => `<option value="${e.id}">${e.nome}</option>`).join("");
-
   document.getElementById("ferias-empresa").addEventListener("change", atualizarSelectColabFerias);
   document.getElementById("form-ferias").addEventListener("submit", registrarFerias);
-
-  atualizarSelectColabFerias();
   await carregarTodasFerias();
   await renderizarListaFerias();
 }

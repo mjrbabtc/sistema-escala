@@ -144,6 +144,13 @@ async function carregarEmpresas() {
 
   await carregarColaboradores();
   await carregarEscala();
+
+  // Atualiza os selects da aba Férias sempre que empresas/colaboradores recarregam
+  if (typeof atualizarSelectColabFerias === "function" && document.getElementById("ferias-empresa")) {
+    document.getElementById("ferias-empresa").innerHTML =
+      empresas.map((e) => `<option value="${e.id}">${e.nome}</option>`).join("");
+    atualizarSelectColabFerias();
+  }
 }
 
 async function excluirEmpresa(id) {
