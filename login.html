@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Gestão de Escalas 5x2</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="login-page">
+
+  <div class="login-wrapper">
+    <div class="login-card">
+
+      <div class="login-brand">
+        <div class="login-logo">
+          <img src="img/logo.png" alt="Aleatory" class="login-logo-img" />
+        </div>
+        <p class="login-subtitulo">Lojas Aleatory Teresina</p>
+        <p class="login-sistema">Escala de Funcionários</p>
+      </div>
+
+      <form id="form-login">
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input
+            type="email"
+            id="login-email"
+            placeholder="seu@email.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="login-senha">Senha</label>
+          <div class="input-senha-wrapper">
+            <input
+              type="password"
+              id="login-senha"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" id="btn-ver-senha" class="btn-ver-senha" title="Mostrar senha">👁️</button>
+          </div>
+        </div>
+
+        <div id="login-erro" class="login-erro hidden"></div>
+
+        <button type="submit" id="btn-entrar" class="btn btn-primary btn-login">
+          Entrar
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="js/supabaseClient.js"></script>
+  <script>
+    // Se já há sessão ativa, vai direto pro sistema
+    (async () => {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) window.location.replace("index.html");
+    })();
+
+    // Toggle mostrar/esconder senha
+    document.getElementById("btn-ver-senha").addEventListener("click", () => {
+      const input = document.getElementById("login-senha");
+      input.type = input.type === "password" ? "text" : "password";
+    });
+
+    // Submit do login
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const senha = document.getElementById("login-senha").value;
+      const btnEntrar = document.getElementById("btn-entrar");
+      const erroEl = document.getElementById("login-erro");
+
+      erroEl.classList.add("hidden");
+      erroEl.textContent = "";
+      btnEntrar.disabled = true;
+      btnEntrar.textContent = "Entrando…";
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password: senha });
+
+      if (error) {
+        const msgs = {
+          "Invalid login credentials": "E-mail ou senha incorretos.",
+          "Email not confirmed": "Confirme seu e-mail antes de entrar.",
+        };
+        erroEl.textContent = msgs[error.message] || "Erro ao entrar. Tente novamente.";
+        erroEl.classList.remove("hidden");
+        btnEntrar.disabled = false;
+        btnEntrar.textContent = "Entrar";
+        return;
+      }
+
+      window.location.replace("index.html");
+    });
+  </script>
+</body>
+</html>

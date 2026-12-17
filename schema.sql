@@ -64,3 +64,38 @@ ALTER TABLE colaboradores DISABLE ROW LEVEL SECURITY;
 ALTER TABLE escalas_semanais DISABLE ROW LEVEL SECURITY;
 ALTER TABLE turnos_diarios DISABLE ROW LEVEL SECURITY;
 ALTER TABLE horarios_especiais DISABLE ROW LEVEL SECURITY;
+
+-- =====================================================================
+-- 6. Perfis de Usuário (vinculados ao Supabase Auth)
+-- =====================================================================
+-- Execute este bloco no SQL Editor do Supabase após habilitar Auth.
+--
+-- Para criar um usuário:
+--   1. No painel Supabase > Authentication > Users > Add User
+--   2. Insira e-mail e senha
+--   3. Copie o UUID gerado e insira na tabela abaixo com o perfil desejado
+--
+-- Perfis disponíveis: 'admin' | 'usuario'
+
+CREATE TABLE perfis_usuario (
+  id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id     UUID NOT NULL UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
+  perfil      TEXT NOT NULL CHECK (perfil IN ('admin', 'usuario')) DEFAULT 'usuario',
+  nome_exibicao TEXT, -- Nome amigável exibido no topbar (opcional)
+  created_at  TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- RLS: cada usuário lê apenas o próprio perfil; somente admins gerenciam
+ALTER TABLE perfis_usuario ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Usuário lê próprio perfil"
+  ON perfis_usuario FOR SELECT
+  USING (auth.uid() = user_id);
+
+-- Exemplo de inserção de um admin (substitua o UUID pelo gerado no Auth):
+-- INSERT INTO perfis_usuario (user_id, perfil, nome_exibicao)
+-- VALUES ('00000000-0000-0000-0000-000000000000', 'admin', 'Administrador');
+
+-- Exemplo de inserção de um usuário comum:
+-- INSERT INTO perfis_usuario (user_id, perfil, nome_exibicao)
+-- VALUES ('00000000-0000-0000-0000-000000000001', 'usuario', 'João Silva');

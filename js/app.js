@@ -5,6 +5,9 @@ let escalaAtualId = null;
 let celulaEditando = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
+  const autenticado = await inicializarAuth();
+  if (!autenticado) return; // redireciona para login.html
+
   configurarAbas();
   definirSegundaAtual();
   definirMesAtual();
@@ -391,6 +394,7 @@ function renderizarGrade(empresa, dias) {
 // MODAL DE TURNO
 // =====================================================================
 function abrirModalTurno(colaboradorId, colaboradorNome, dataDia, labelDia) {
+  if (window._usuarioSomenteLeitura) return; // usuário sem permissão de edição
   const turnoExistente = turnosAtuais.find(
     (t) => t.colaborador_id === colaboradorId && t.data_dia === dataDia
   );
