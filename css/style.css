@@ -50,6 +50,18 @@ body {
   font-size: 1.25rem;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.topbar-logo {
+  height: 36px;
+  width: auto;
+  border-radius: 4px;
+}
+
 .tabs {
   display: flex;
   gap: 0.5rem;
@@ -189,6 +201,17 @@ input, select {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
+}
+
+/* Badge colorido de Função */
+.badge-funcao {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 /* Toolbar da Escala */

@@ -63,17 +63,18 @@ function validarTurno(turno, empresa, diaSemanaIndex) {
 // Paleta de cores para badges de função — determinística por texto
 const PALETA_FUNCAO = [
   { bg: "#dbeafe", text: "#1e40af" }, // azul
-  { bg: "#fce7f3", text: "#9d174d" }, // rosa
+  { bg: "#fce7f3", text: "#9d174d" }, // rosa       ← GERENTE
   { bg: "#d1fae5", text: "#065f46" }, // verde
   { bg: "#fef3c7", text: "#92400e" }, // âmbar
   { bg: "#ede9fe", text: "#5b21b6" }, // violeta
-  { bg: "#ffedd5", text: "#9a3412" }, // laranja
+  { bg: "#ffedd5", text: "#9a3412" }, // laranja     ← CAIXA
   { bg: "#cffafe", text: "#155e75" }, // ciano
-  { bg: "#fce7f3", text: "#831843" }, // framboesa
-  { bg: "#ecfccb", text: "#3f6212" }, // lima
-  { bg: "#e0e7ff", text: "#3730a3" }, // índigo
+  { bg: "#ecfccb", text: "#3f6212" }, // lima        ← VENDEDORA
+  { bg: "#e0e7ff", text: "#3730a3" }, // índigo      ← ESTOQUISTA
   { bg: "#fdf4ff", text: "#7e22ce" }, // púrpura
   { bg: "#fff1f2", text: "#9f1239" }, // vermelho suave
+  { bg: "#f0fdf4", text: "#14532d" }, // esmeralda
+  { bg: "#fff7ed", text: "#7c2d12" }, // terracota   ← AUXILIAR
 ];
 
 function corParaFuncao(funcao) {

@@ -216,7 +216,7 @@ async function carregarColaboradores() {
     tbody.innerHTML += `
       <tr>
         <td><strong>${c.nome}</strong></td>
-        <td>${c.funcao}</td>
+        <td>${badgeFuncao(c.funcao)}</td>
         <td>${c.empresas?.nome || "-"}</td>
         <td>${minutosParaHHMM(c.meta_individual_minutos)}</td>
         <td class="acoes-cell">
@@ -385,7 +385,7 @@ function renderizarGrade(empresa, dias) {
     tbody.innerHTML += `
       <tr>
         <td class="sticky-col">${colab.nome}</td>
-        <td>${colab.funcao}</td>
+        <td>${badgeFuncao(colab.funcao)}</td>
         ${celulasHTML}
         <td><strong>${minutosParaHHMM(totalMinutosSemana)}</strong></td>
         <td>${minutosParaHHMM(metaAjustada)}</td>
